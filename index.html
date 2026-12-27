@@ -53,7 +53,9 @@ button svg{pointer-events:none;margin:0 auto}
 #ball svg{width:40px;height:40px}
 #q{font-size:84px;line-height:1.1;margin:22px 0 10px}
 #q .o{width:84px;height:84px}
+#words{font-size:32px;line-height:1.25;margin:16px 0 0}
 #pics{margin:14px 0;min-height:20px}
+.sub{font-size:25px;line-height:1.25}
 #pics>svg{margin:0 auto;max-width:100%}
 .o{display:inline-block;vertical-align:middle;position:relative;width:58px;height:58px;margin:3px 5px}
 .o svg{width:100%;height:100%}
@@ -102,7 +104,7 @@ td:first-child,th:first-child{text-align:left;padding-left:14px}
 .two .menu{float:right;width:56%;padding-top:34px}
 .two:after{content:'';display:block;clear:both}
 .tile{width:23%;height:172px;margin:6px .9%}.tile svg{width:84px;height:84px}
-#q{font-size:72px;margin:10px 0 6px}#q .o{width:60px;height:60px}
+#words{font-size:30px;margin-top:4px}#q{font-size:66px;margin:2px 0}#q .o{width:60px;height:60px}
 .o{width:48px;height:48px;margin:2px 5px}.o b{line-height:48px}.plus{font-size:36px;line-height:32px}
 #pics{margin:8px 0}
 .ans{padding:16px 0}
@@ -113,8 +115,8 @@ td:first-child,th:first-child{text-align:left;padding-left:14px}
 .helping .story~.o{width:44px;height:44px;margin:2px 5px}.helping .story~.plus{font-size:32px;line-height:30px}
 @media (orientation:portrait) and (min-width:700px){
 .kid,.kid svg{width:370px}.kid svg{height:481px}.go{margin-top:-14px}
-#q{font-size:104px;margin:44px 0 20px}#q .o{width:110px;height:110px}
-#pics{margin:34px 0 30px}.o{width:72px;height:72px;margin:5px 8px}.o b{line-height:72px;font-size:36px}
+#words{font-size:42px;margin-top:26px}.sub{font-size:32px}#q{font-size:104px;margin:14px 0 14px}#q .o{width:110px;height:110px}
+#pics{margin:24px 0 24px}.o{width:72px;height:72px;margin:5px 8px}.o b{line-height:72px;font-size:36px}
 .drive .o{width:52px;height:52px}
 .clk{width:400px;height:400px}.coin svg{width:98px;height:134px}
 .story{font-size:36px}.helping .story~.o{width:50px;height:50px;margin:3px 6px}.ans{padding:38px 0;font-size:76px}.ans.lg{font-size:60px}.ans svg{height:150px;max-width:150px}
@@ -128,10 +130,13 @@ h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 .bar{height:68px}.nav{width:62px;height:60px}.nav svg{width:38px;height:38px}.bar h1{font-size:26px;line-height:60px;margin:0 66px}
 #field{left:70px;right:70px;height:48px;top:3px}#ball{top:9px;width:30px;height:30px}#ball svg{width:30px;height:30px}
 .tile{height:138px;font-size:13px;padding:8px 0;border-radius:18px}.tile svg{width:62px;height:62px;margin-bottom:5px}.pips i{width:8px;height:8px;margin:0 1px}
-#q{font-size:58px}.o{width:46px;height:46px;margin:2px 3px}.o b{line-height:46px;font-size:24px}.story{font-size:24px}
+#q{font-size:58px;margin:10px 0}#words{font-size:24px;margin-top:8px}.sub{font-size:19px}#msg{font-size:28px;line-height:36px}.o{width:46px;height:46px;margin:2px 3px}.o b{line-height:46px;font-size:24px}.story{font-size:24px}
 .ans{font-size:44px;line-height:60px;padding:20px 0;border-radius:18px}.ans.lg{font-size:32px}.ans svg{height:92px}.ans.wide svg{height:40px}
 .pad{font-size:32px}.rank{font-size:10px}table{font-size:14px}td,th{padding:5px 3px}.step{width:38px}
 }
+/* Busy screens: fit() adds these only when something would run off the bottom */
+.tight #pics .o{width:42px;height:42px;margin:1px 5px}.tight #pics .o b{line-height:42px;font-size:22px}.tight #pics{margin:8px 0}.tight #pics .plus{font-size:28px;line-height:24px}.tight #pics>svg{max-height:300px}.tight .ans{padding-top:14px;padding-bottom:14px}.tight #q{margin:4px 0}.tight #q .o{width:50px;height:50px}.tight #msg{margin-top:6px}
+.tighter #pics .o{width:32px;height:32px;margin:0 4px}.tighter #pics .o b{line-height:32px;font-size:18px}.tighter #pics>svg{max-height:230px}.tighter .ans{padding-top:6px;padding-bottom:6px}.tighter #words,.tighter .story{font-size:26px;margin-top:0;margin-bottom:4px}.tighter #pics{margin:4px 0}
 @media (prefers-reduced-motion:reduce){.hint,.bit{-webkit-animation:none;animation:none}.bit{display:none}#ball{-webkit-transition:none;transition:none}}
 </style></head><body><div id="bg"></div><div id="app"></div>
 <script>
@@ -182,6 +187,9 @@ var ICONS={
  measure:'<rect x="2" y="34" width="60" height="20" fill="#ffd23e"/><path d="M12 34V43M22 34V47M32 34V43M42 34V47M52 34V43" stroke="#0f3fa8" stroke-width="3"/><path d="M4 12H46L60 18L46 24H4Z" fill="#1450c8"/>',
  coins:'<circle cx="23" cy="38" r="21" fill="#c98046" stroke="#8f5426" stroke-width="3"/><text x="23" y="46" font-size="21" text-anchor="middle" fill="#fff">1¢</text><circle cx="46" cy="19" r="16" fill="#cfd6de" stroke="#7f8a97" stroke-width="3"/><text x="46" y="25" font-size="15" text-anchor="middle" fill="#2c3643">10¢</text>'
 };
+/* Jersey numbers: solid block digits, drawn so they look the same on every iPad. */
+var DIGITS=['M8 4H18L22 8V34L18 38H8L4 34V8Z','M6 11L13 4V38M4 38H22','M4 12V8L8 4H18L22 8V16L4 33V38H23','M4 9L8 4H18L22 8V17L18 21H11M18 21L22 25V34L18 38H8L4 33','M17 41V4L4 27H25','M23 4H5V18H18L22 22V34L18 38H8L4 33','M22 9L18 4H8L4 8V34L8 38H18L22 34V23L18 19H4','M3 4H22V9L11 41','M8 4H18L22 8V17L18 21H8L4 17V8ZM8 21L4 25V34L8 38H18L22 34V25L18 21','M4 33L8 38H18L22 34V8L18 4H8L4 8V19L8 23H22'];
+function digits(n){n=String(n);var k=n.length>1?1:1.2,x=100-(n.length*33-7)*k/2;return n.split('').map(function(c,i){return '<path transform="translate('+(x+i*33*k)+','+(163-21*k)+') scale('+k+')" d="'+DIGITS[c]+'" stroke="#1450c8" stroke-width="8" stroke-miterlimit="2" fill="none"/>';}).join('');}
 /* The player. pose "up" celebrates. No team logo: a plain royal helmet with a white stripe. */
 function player(num,up){var skin='#e0a478',dark='#c4855a';
  var arm=up?'<path d="M56 142L28 92" stroke="#fff" stroke-width="26" stroke-linecap="round"/><path d="M144 142L172 92" stroke="#e6ecf8" stroke-width="26" stroke-linecap="round"/><path d="M28 92L24 60" stroke="'+skin+'" stroke-width="17" stroke-linecap="round"/><path d="M172 92L176 60" stroke="'+dark+'" stroke-width="17" stroke-linecap="round"/><g transform="translate(150,14) scale(.8)">'+ART.ball+'</g><path d="M21 79L36 76M166 76L181 79" stroke="#1450c8" stroke-width="6"/>'
@@ -190,7 +198,7 @@ function player(num,up){var skin='#e0a478',dark='#c4855a';
  +'<path d="M66 196H98V240H70ZM102 196H134L130 240H102Z" fill="#fff"/><path d="M118 196H134L130 240H116Z" fill="#dbe4f5"/><path d="M69 204L73 236M131 204L127 236" stroke="#1450c8" stroke-width="5"/>'
  +'<path d="M60 238H97V252H52Q52 242 60 238ZM140 238H103V252H148Q148 242 140 238Z" fill="#0a2a78"/>'
  +(up?arm:'')+'<path d="M54 128Q100 112 146 128L138 206H62Z" fill="#fff"/><path d="M122 121Q136 124 146 128L138 206H118Z" fill="#e6ecf8"/><path d="M62 197H138V206H62Z" fill="#1450c8"/>'
- +'<text x="100" y="187" font-size="'+(String(num).length>1?50:56)+'" text-anchor="middle" fill="#1450c8" stroke="#0a2a78" stroke-width="1.500">'+num+'</text>'
+ +digits(num)
  +(up?'':arm)
  +'<path d="M42 70A58 58 0 0 1 158 70Q158 108 134 122H66Q42 108 42 70Z" fill="#1450c8"/><path d="M112 13A58 58 0 0 1 158 70Q158 108 134 122H122Q150 78 112 13Z" fill="#0f3fa8"/><path d="M91 12.500Q100 11 109 12.500V52H91Z" fill="#fff"/>'
  +'<path d="M58 74Q58 50 100 50Q142 50 142 74Q142 118 100 120Q58 118 58 74Z" fill="'+skin+'"/><path d="M58 74Q58 50 100 50Q142 50 142 74L141 82Q136 60 100 60Q64 60 59 82Z" fill="'+dark+'"/>'
@@ -347,12 +355,34 @@ function pick(){var pool=[],sum=0;SKILLS.forEach(function(k){if(k===lastSkill)re
  var r=Math.random()*sum;for(var i=0;i<pool.length-1&&(r-=pool[i][1])>0;i++);return lastSkill=pool[i][0];}
 
 /* ---------- sound ---------- */
-var speaking=null;
-function say(t,done){if(prefs.quiet||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return false;
- try{speechSynthesis.cancel();var u=speaking=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=prefs.slow?0.65:0.85;if(done)u.onend=done;speechSynthesis.speak(u);return true;}catch(e){return false;}}
+/* The voice is recorded: VOICE (at the end of this file) maps words to short clips, and a sentence
+   plays as a few clips in a row, such as "What is 5" + "plus 4?". Anything without a clip falls
+   back to the iPad's own voice. */
+function pieces(t){t=t.replace(/(\d+):(\d+)/g,'$1 $2').replace(/\b(\d)(\d\d)\b/g,function(x,h,r){return r==='00'?x:h+'00 '+(+r);});
+ var V=window.VOICE,w=t.split(' '),out=[],i=0,j,k;if(!V)return null;
+ while(i<w.length){for(j=Math.min(w.length,i+12);j>i;j--){k=w.slice(i,j).join(' ');if(V[k])break;k=k.replace(/[.,?!]$/,'');if(V[k])break;}
+  if(j===i)return null;out.push({k:k,stop:/[.?!]$/.test(w[j-1])?0.32:/,$/.test(w[j-1])?0.16:0.02});i=j;}
+ return out;}
+var clips={},playing=[],turnToTalk=0,speaking=null;
+/* Decode one clip once, and find where its sound really starts and ends. */
+function clip(k,done){if(clips[k]){done(clips[k]);return;}
+ var s=atob(window.VOICE[k]),b=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)b[i]=s.charCodeAt(i);
+ audio.decodeAudioData(b.buffer,function(buf){var d=buf.getChannelData(0),x=0,y=d.length-1;while(x<y&&Math.abs(d[x])<0.006)x++;while(y>x&&Math.abs(d[y])<0.004)y--;
+  done(clips[k]={buf:buf,from:Math.max(0,x/buf.sampleRate-0.008),len:(y-x)/buf.sampleRate+0.03});},function(){done(null);});}
+function hush(){turnToTalk++;playing.forEach(function(p){try{p.stop();}catch(e){}});playing=[];if(window.speechSynthesis)speechSynthesis.cancel();}
+function robot(t,done){if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return false;
+ try{var u=speaking=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=prefs.slow?0.65:0.85;if(done)u.onend=done;speechSynthesis.speak(u);return true;}catch(e){return false;}}
+function say(t,done){hush();if(prefs.quiet)return false;unlock();var p=audio&&pieces(t);if(!p)return robot(t,done);
+ var me=turnToTalk,left=p.length,got=[];
+ p.forEach(function(x,i){clip(x.k,function(c){got[i]=c;if(--left||me!==turnToTalk)return;
+  if(got.indexOf(null)>=0){robot(t,done);return;}
+  var at=audio.currentTime+0.05,slow=prefs.slow?0.88:1;
+  got.forEach(function(g,n){var o=audio.createBufferSource();o.buffer=g.buf;o.playbackRate.value=slow;o.connect(audio.destination);o.start(at,g.from,g.len);playing.push(o);at+=g.len/slow+p[n].stop*(prefs.slow?1.6:1);});
+  if(done)setTimeout(function(){if(me===turnToTalk)done();},(at-audio.currentTime)*1000);});});
+ return true;}
 /* Short beeps made in the browser, so there are no sound files to load. */
 var audio=null;
-function unlock(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{if(!audio)audio=new A();if(audio.state!=='running'&&audio.resume)audio.resume();}catch(e){}}
+function unlock(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{if(!audio)audio=new A();if(audio.state!=='running'&&audio.resume)audio.resume();if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}}
 function tune(notes){if(!audio||prefs.quiet)return;notes.forEach(function(f,i){var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*0.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.16,t);g.gain.linearRampToValueAtTime(0.001,t+0.16);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+0.17);});}
 /* Safari unlocks sound on the end of a tap, so listen for that too. */
 ['touchstart','touchend','click'].forEach(function(e){if(document.addEventListener)document.addEventListener(e,unlock,false);});
@@ -362,7 +392,7 @@ if(document.addEventListener)document.addEventListener('keydown',function(){docu
 var app=document.getElementById('app'),turn=0;
 function el(tag,cls,html,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;(parent||app).appendChild(e);return e;}
 function btn(cls,label,fn,parent){var b=el('button',cls,label,parent);b.onclick=fn;return b;}
-function clear(quiet){turn++;app.innerHTML='';document.body.className=quiet?'quiet':'';if(window.scrollTo)window.scrollTo(0,0);}
+function clear(quiet){turn++;app.innerHTML='';app.className='';document.body.className=quiet?'quiet':'';if(window.scrollTo)window.scrollTo(0,0);}
 function nav(side,name,label,fn,parent){var b=btn('nav '+side,icon(name),fn,parent);b.setAttribute('aria-label',label);return b;}
 function header(title,words){var b=el('div','bar');nav('l','home','Home',home,b);if(title)el('h1','',title,b);if(words)nav('r','talk','Say it again',function(){say(words);},b);return b;}
 function confetti(){var c=['#fff','#ffd23e','#8fb1ee','#e2352f','#57b356'];for(var i=0;i<40;i++)(function(){var b=el('div','bit','',document.body);b.style.left=rand(0,98)+'%';b.style.background=c[rand(0,4)];b.style.webkitAnimationDelay=b.style.animationDelay=(rand(0,12)/10)+'s';setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},4200);})();}
@@ -404,6 +434,7 @@ function finish(s,k,first,total,list){var won=total===ROUND,before=rankAt(cups),
  if(!up)el('div','',won?'<span class="stat">'+icon('cup')+cups+'</span>':'');
  var row=el('div');if(!list)btn('side',icon('again')+'Again',function(){play(s,k,0,0);},row);btn('side',icon('home')+'Home',home,row);
  t=(won?'Touchdown! You won a trophy!':'Great work!')+(up?' You moved up! '+rank()+'!':'');confetti();tune([523,659,784,1047,784,1047]);say(t);}
+function fit(){var m=document.getElementById('msg');['tight','tighter'].forEach(function(c){if(m&&m.getBoundingClientRect&&m.getBoundingClientRect().bottom>window.innerHeight)app.className+=' '+c;});}
 function play(s,k,done,first,list){var total=list?list.length:ROUND;
  if(done===total){finish(s,k,first,total,list);return;}
  clear(true);if(done===0)asked=[];
@@ -414,10 +445,12 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
  var missed=false,locked=false,wrong=0,right,msg,row,ball,counted=0,b=header('',q.say),f=el('div','','',b),i;f.id='field';
  for(i=1;i<9;i++)el('i','','',f).style.left=(i*10)+'%';
  el('div','','',f).id='zone';ball=el('div','',icon('ball'),f);ball.id='ball';ball.style.left=(done/total*88)+'%';
+ /* The question in words, so he can play with the sound off. A story already shows its words. */
+ if(!/class="story"/.test(q.pics))el('div','',q.say).id='words';
  if(q.text)el('div','',q.text).id='q';
  var pics=el('div','',q.pics);pics.id='pics';
  /* Counting: tap a football to number it and hear the count. */
- if(/^How many footballs\?$/.test(q.say)&&pics.querySelectorAll)[].forEach.call(pics.querySelectorAll('.o'),function(o){o.onclick=function(){if(locked||/ on/.test(o.className))return;counted++;o.className+=' on';o.querySelector('b').innerHTML=counted;say(''+counted);};});
+ if(/^How many footballs\?$/.test(q.say)&&pics.querySelectorAll)[].forEach.call(pics.querySelectorAll('.o'),function(o){o.onclick=function(){if(locked||/ on/.test(o.className))return;counted++;o.className+=' on';o.querySelector('b').innerHTML=counted;say(counted+'.');};});
  row=el('div');
  q.choices.forEach(function(c){var lab=q.labels?q.labels[c]:c,cls='ans'+(q.wide?' wide':'')+(String(lab).length>3&&String(lab).length<9?' lg':'');
   var b=btn(cls,lab,function(){
@@ -425,16 +458,16 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
   if(c===q.answer){locked=true;b.className=cls+' good';ball.style.left=((done+1)/total*88)+'%';var up=false,praise=PRAISE[rand(0,PRAISE.length-1)],went=false,early=true,ended=false;
    tune([660,880]);if(!missed){stars++;first++;store('stars',stars);record(own,q,true);if(own!==REVIEW)up=score(own,true);}
    if(up){praise='Level up!';tune([523,784,1047]);}
-   msg.innerHTML=icon(up?'up':'ball')+praise;
+   msg.innerHTML=icon(up?'up':'ball')+praise+'<div class="sub">'+fact(q)+'</div>';
    var next=function(){if(!went&&turn===me){went=true;play(s,k,done+1,first,list);}};
-   /* Wait for the voice to finish, but never longer than 5 seconds. */
+   /* Wait for the voice to finish, but never longer than 7 seconds. */
    var talking=say(praise+' '+fact(q),function(){ended=true;if(!early)next();});
-   setTimeout(function(){early=false;if(ended||!talking)next();},1400);setTimeout(next,5000);}
+   setTimeout(function(){early=false;if(ended||!talking)next();},prefs.quiet?2400:1400);setTimeout(next,7000);}
   else{tune([220,180]);if(!missed){record(own,q,false);if(own!==REVIEW)score(own,false);}missed=true;wrong++;b.className=cls+' out';
-   if(wrong>1){right.className=right.className+' hint';msg.innerHTML=icon('finger');say('Tap the one that is glowing.');}
-   else{var h=help(q);pics.className='helping';if(h.pics&&(!q.pics||/class="story"/.test(q.pics)))pics.innerHTML=q.pics+h.pics;msg.innerHTML='Try again';say('Try again. '+h.say+' '+q.say);}}
+   if(wrong>1){right.className=right.className+' hint';msg.innerHTML=icon('finger')+'Tap the one that is glowing.';fit();say('Tap the one that is glowing.');}
+   else{var h=help(q);pics.className='helping';if(h.pics&&(!q.pics||/class="story"/.test(q.pics)))pics.innerHTML=q.pics+h.pics;msg.innerHTML='Try again.<div class="sub">'+h.say+'</div>';fit();say('Try again. '+h.say+' '+q.say);}}
  },row);if(c===q.answer)right=b;});
- msg=el('div');msg.id='msg';
+ msg=el('div');msg.id='msg';fit();
  /* Say the round name and first question together: a second say() would cut the first one off. */
  say((done===0?k.name+(/\?$/.test(k.name)?' ':'. '):'')+q.say);}
 
