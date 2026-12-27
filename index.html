@@ -67,7 +67,7 @@ button svg{pointer-events:none;margin:0 auto}
 .next{display:block;margin:8px auto 0;padding:8px 34px 8px 20px;font-size:32px;line-height:56px;border-radius:22px;background:#ffd23e}.next.off{opacity:.3}#msg .next svg{width:50px;height:50px}
 .taught #words{margin-top:4px}.taught #q{font-size:60px;margin:2px 0}.taught .ans{padding-top:10px;padding-bottom:10px;font-size:48px;line-height:60px}.taught .ans svg{height:80px}.taught .ans.wide svg{height:46px}.taught #pics{margin:6px 0}
 .need{font-size:22px;margin-top:6px}.won.short svg{width:150px;height:195px}
-.learn{margin:8px 0;font-size:22px;line-height:1.3}.learn b{display:block;font-weight:inherit}.learn span{display:inline-block;background:#fff;color:#0a2a78;border-radius:14px;padding:5px 14px;margin:3px}
+.learn{margin:8px 0;font-size:22px;line-height:1.3}.learn b{display:table;margin:0 auto 4px;padding:2px 16px;border-radius:14px;background:#0a2a78;font-weight:inherit}.learn span{display:inline-block;background:#fff;color:#0a2a78;border-radius:14px;padding:5px 14px;margin:3px}
 .mark{position:absolute;top:10px;width:26px;height:26px;margin-left:-13px;background:#fff;border-radius:50%}
 .mark svg{width:20px;height:20px;padding:3px}@-webkit-keyframes pop{0%{-webkit-transform:scale(0)}70%{-webkit-transform:scale(1.5)}}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.5)}}
 #ball{position:absolute;top:-6px;width:62px;height:81px;margin-left:-31px;z-index:2;-webkit-transition:left .7s;transition:left .7s}
@@ -171,6 +171,7 @@ td:first-child,th:first-child{text-align:left;padding-left:14px}
 }
 @media (orientation:landscape) and (min-width:800px) and (max-height:790px){.won.party svg{width:122px;height:159px}.party .mate svg{width:104px;height:135px}.party .mate{width:120px}}
 @media (max-width:500px){
+.taught .ans{font-size:38px}.taught .ans.lg{font-size:30px}
 h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 .kid,.kid svg{width:230px}.kid svg{height:299px}
 .go{font-size:34px;padding:10px 0}.go svg{width:64px;height:64px}
@@ -305,6 +306,8 @@ function scene(){var i,x,s='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" 
  return draw(1000,1000,s,'preserveAspectRatio="xMidYMax slice"');}
 
 /* ---------- questions ---------- */
+/* Shown in the Grown-ups section. Raise the number and date with every update. */
+var VERSION='Version 9 (Dec 27, 2026)';
 var SIZES=[5,10,15,20,30,50,100];
 function add(l){var m=SIZES[l],a=rand(1,m-1),b=rand(1,m-a);return {text:a+' + '+b,say:'What is '+a+' plus '+b+'?',pics:m<=20?fives(a,'apple')+(a+b<=5?' <span class="plus">+</span> ':'<div class="plus">+</div>')+fives(b,'ball'):'',answer:a+b,choices:numbers(a+b)};}
 function sub(l){var m=SIZES[l],a=rand(2,m),b=rand(1,a-1),p='';if(m<=20)for(var i=1;i<=a;i++)p+=obj('cookie',i>a-b?'x':'')+(i%5===0&&i<a?'<br>':'');return {text:a+' − '+b,say:'What is '+a+' take away '+b+'?',pics:p,answer:a-b,choices:numbers(a-b)};}
@@ -531,7 +534,7 @@ function home(){clear();
 /* Grown-ups: a sum he cannot do yet keeps the settings for adults. */
 function grownups(parent){btn('grown','Grown-ups',gate,el('div','','',parent));}
 function gate(){clear(true);header('Grown-ups');var a=rand(13,19),b=rand(6,9),typed='';
- el('div','note','For parents and teachers. Answer to go on.');el('div','',a+' × '+b).id='q';var box=el('div','typed','&nbsp;'),pad=el('div');
+ el('div','note','For parents and teachers. Answer to go on.<br>'+VERSION);el('div','',a+' × '+b).id='q';var box=el('div','typed','&nbsp;'),pad=el('div');
  [1,2,3,4,5,6,7,8,9,0].forEach(function(n){btn('pad',n,function(){typed+=n;box.innerHTML=typed;if(typed.length<String(a*b).length)return;if(+typed===a*b)progress();else gate();},pad);});}
 function jersey(){clear();header('My player');var pic=el('div','won',player(shirt())),typed='';say('Pick your player and your number.');
  var row=el('div','faces');TEAM.forEach(function(c,i){var b=btn('pick'+(i===mine()?' on':''),face(i),function(){prefs.who=i;store('prefs',prefs);[].forEach.call(row.childNodes,function(x,j){x.className='pick'+(j===i?' on':'');});pic.innerHTML=player(shirt(),true);tune([660,880]);},row);b.setAttribute('aria-label','Player '+(i+1));});
@@ -552,17 +555,28 @@ var STOPS=['Interception!','Fumble recovery!','Great tackle!','You sacked the qu
 function some(a){return a[rand(0,a.length-1)];}
 /* A missed question as a short line to learn from. */
 function recap(q){return sums(q)?fact(q):/next/.test(q.say)?q.text.replace('?',q.answer):/biggest/.test(q.say)?q.answer+' is the biggest.':/blocks show/.test(q.say)?'The blocks show '+q.answer+'.':/time/.test(q.say)?'The clock shows '+q.answer+'.':/pencil\.$/.test(q.say)?'Look at where each pencil ends.':fact(q);}
+/* In a mixed game each skill comes once, so waiting for three in a row would take three games.
+   A touchdown with at most 2 misses (1 of his in Team play) moves up every skill he got right. */
+function promote(k,first,total){var ups=game.ups||[];
+ if(k===MIX&&total-first<3||k===DUO&&fixes.length<2)(game.right||[]).forEach(function(x){if(ups.indexOf(x)<0&&level(x)<TOP){levels[x.id]=level(x)+1;streaks[x.id]=0;ups.push(x);}});
+ store('levels',levels);store('streaks',streaks);return ups;}
 /* Reaching the end zone wins a trophy. Either way he sees what he missed and can fix it. */
-function finish(s,k,first,total,list){var won=!list&&game.scored,all=first===total,before=rankAt(cups);clear();var me=turn,learn=fixes.slice();if(won){cups++;store('cups',cups);}
+function finish(s,k,first,total,list){var won=!list&&game.scored,all=first===total,before=rankAt(cups);clear();var me=turn,learn=fixes.slice(),ups=won?promote(k,first,total):game.ups||[],more=3-cups%3;if(won){cups++;store('cups',cups);}
  var up=rankAt(cups)>before;el('h1',won?'boom':'',won?(all?'Perfect drive!':'Touchdown!'):list?(all?'All fixed!':'Great work!'):game.at>=30?'So close!':'Keep working!');
  if(won){var w=el('div','won party');[2,0,1].forEach(function(n,i){el('span',i===1?'star':'mate',i===1?player(shirt(),true):player([0,24,8][n],true,(mine()+n)%TEAM.length),w);});}
  else el('div','won short',player(shirt(),!!list));
  el('div','shelf drive',rep(obj('ball'),first)+rep(obj('ball','miss'),total-first)+(up?badge(rankAt(cups)).replace('<svg','<svg width="70" height="76" style="margin:4px auto"')+'<h2>'+rank()+'</h2>':won||list?'':'<div class="need">'+(GOAL-game.at)+' yards short of a touchdown</div>'));
- if(won&&!up)el('div','','<span class="stat">'+icon('cup')+cups+'</span>');
+ more=3-cups%3;
+ if(won)el('div','',(up?'':'<span class="stat">'+icon('cup')+cups+(rankAt(cups)<RANKS.length-1?'</span><span class="stat">'+more+' more to '+RANKS[rankAt(cups)+1]:'')+'</span>')+(ups.length?'<span class="stat">'+icon('up')+(ups.length===1?ups[0].name+' level '+(level(ups[0])+1):ups.length+' skills leveled up')+'</span>':''));
  if(learn.length)el('div','learn','<b>Learn these</b>'+learn.map(function(q){return '<span>'+recap(q)+'</span>';}).join(''));
  var row=el('div');
- if(learn.length)btn('side'+(won?'':' hint'),icon('flex')+'Fix my misses',function(){play(null,REVIEW,0,0,learn);},row);
- if(!list)btn('side',icon('again')+'Again',function(){play(s,k,0,0);},row);btn('side',icon('home')+'Home',home,row);
+ /* The way forward comes first and pulses: the next level after a win, fixing misses after a loss. */
+ function nextGame(){if(list)play(null,MIX,0,0);else play(s,k,0,0);}
+ function fix(){play(null,REVIEW,0,0,learn);}
+ if(!won&&learn.length)btn('side hint',icon('flex')+'Fix my misses',fix,row);
+ btn('side'+(won||!learn.length?' hint':''),icon('go')+(won&&ups.length?'Next level':won||list?'Next game':'Try again'),nextGame,row);
+ if(won&&learn.length)btn('side',icon('flex')+'Fix my misses',fix,row);
+ btn('side',icon('home')+'Home',home,row);
  if(won||(list&&all))confetti();if(won){fireworks();setTimeout(function(){if(me===turn)confetti();},1800);}
  tune(won||list?[523,659,784,1047,784,1047]:[392,330]);if(won||list)hush();else say('Fix the ones you missed.');}
 /* The drive. He starts 60 yards from the end zone and has 10 plays.
@@ -606,7 +620,7 @@ function cheer(big){var d=el('div','cheer '+MOVES[rand(0,2)],player(shirt(),true
 function fit(){var m=document.getElementById('msg');['tight','tighter'].forEach(function(c){if(m&&m.getBoundingClientRect&&m.getBoundingClientRect().bottom>window.innerHeight)app.className+=' '+c;});}
 function play(s,k,done,first,list){var total=list?list.length:ROUND;
  if(done===total){finish(s,k,first,total,list);return;}
- clear(true);if(done===0){asked=asked.slice(-150);began=asked.length;kinds=[];fixes=[];drive=[];saved=[];game={at:0,def:false,scored:false,bad:0};}
+ clear(true);if(done===0){asked=asked.slice(-150);began=asked.length;kinds=[];fixes=[];drive=[];saved=[];game={at:0,def:false,scored:false,bad:0,right:[],ups:[]};}
  var me=turn,own=k,q,helper=k===DUO&&done%2===1,mix=k===MIX||k===DUO;
  if(list)q=list[done];
  else if((k===MIX&&(done===3||done===7)||k===DUO&&(done===2||done===6))&&(q=due()))own=REVIEW;
@@ -633,7 +647,7 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
   var left=done<total-1,had=game.scored,praise=list?(ok?some(PRAISE):''):result(ok,left),home=game.scored&&!had,up=false,hot;
   if(list&&ok)game.at+=10;
   var move=function(){turn===me&&play(s,k,done+1,first+(ok&&!missed?1:0),list);};
-  if(!missed&&!helper){record(own,q,true);if(own!==REVIEW)up=score(own,true);}
+  if(!missed&&!helper){record(own,q,true);if(own!==REVIEW){up=score(own,true);game.right.push(own);if(up)game.ups.push(own);}}
   run.end(ok,!missed);
   buttons.forEach(function(x,n){x.className=cls+(q.choices[n]===q.answer?' good':q.choices[n]===c?' bad':' out');});
   /* Right: no voice, because the parent found hearing the reaction and answer read out annoying. Words, chime, next play. */
@@ -654,7 +668,7 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
 
 /* ---------- grown-ups ---------- */
 function pct(t){return t&&t.n?Math.round(100*t.ok/t.n)+'%':'–';}
-function progress(){clear(true);header('Progress');
+function progress(){clear(true);header('Progress');el('div','note','<b>'+VERSION+'</b>');
  var t=el('table'),h=el('tr','','<th>Skill</th><th>Level</th><th>Done</th><th>Right first try</th>',t);
  SKILLS.forEach(function(k){var x=totals[k.id],r=el('tr','','<td>'+k.name+'</td>',t),c=el('td','','',r);
   function step(d){return function(){levels[k.id]=Math.max(0,Math.min(TOP,level(k)+d));streaks[k.id]=0;store('levels',levels);store('streaks',streaks);n.innerHTML=' '+(level(k)+1)+' ';};}
@@ -662,7 +676,7 @@ function progress(){clear(true);header('Progress');
   el('td','',x?x.n:0,r);el('td','',pct(x),r);});
  el('h2','','Play together');el('div','note tips','<b>Team play</b> on the home screen lets you take turns on one drive. Yours are harder. Say out loud how you get each answer.<br><b>Ask, do not tell:</b> "How did you get that?" works better than giving the answer.<br><b>After a miss,</b> look at the picture together and let your child explain it back.<br><b>Watch for</b> guessing or tiredness. One or two games is plenty.');
  el('h2','','How it works');
- el('div','note','Levels run from 1 to 7 and move by themselves. Use − and + to set one.<br>Each game is 10 plays. A right answer gains 10 yards. A first miss is a penalty (5 yards back) with a hint and one more try. A second miss is a sack (10 more back) and shows how to get the answer. Two sacks in a row is a turnover. Reaching the end zone earns the trophy.<br>'+tricky.length+' tricky question'+(tricky.length===1?'':'s')+' waiting. '+stars+' footballs, '+cups+(cups===1?' trophy.':' trophies.'));
+ el('div','note','Levels run from 1 to 7 and move by themselves: three right in a row, or a touchdown in Play with 2 misses or fewer, moves a skill up. Two misses in a row moves it down. Use − and + to set one.<br>Each game is 10 plays. A right answer gains 10 yards. A first miss is a penalty (5 yards back) with a hint and one more try. A second miss is a sack (10 more back) and shows how to get the answer. Two sacks in a row is a turnover. Reaching the end zone earns the trophy.<br>'+tricky.length+' tricky question'+(tricky.length===1?'':'s')+' waiting. '+stars+' footballs, '+cups+(cups===1?' trophy.':' trophies.'));
  if(tricky.length){el('h2','','Still learning');el('div','learn',tricky.slice(-12).map(function(t){return '<span>'+recap(t.q)+'</span>';}).join(''));}
  el('h2','','Last 7 practice days');
  var list=Object.keys(days).sort().reverse().slice(0,7);
