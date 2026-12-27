@@ -137,6 +137,9 @@ button svg{pointer-events:none;margin:0 auto}
 .bit{position:fixed;top:-30px;width:14px;height:22px;z-index:9;pointer-events:none;-webkit-animation:fall 2.6s linear forwards;animation:fall 2.6s linear forwards}
 @-webkit-keyframes fall{to{-webkit-transform:translateY(1300px) rotate(700deg)}}
 @keyframes fall{to{transform:translateY(1300px) rotate(700deg)}}
+.major{display:inline-block;width:46%;margin:6px 1.5% 16px;padding:14px 0 10px;font-size:34px}.major svg{width:104px;height:104px;margin:0 auto 4px;display:block}
+.pass{background:#fff;color:#0a2a78;border-radius:20px;padding:14px 20px;margin:0 auto;max-width:640px;font-size:33px;line-height:1.4}.tale{text-align:left}.pass b{background:#ffe04d;border-radius:6px;padding:0 4px}.gap{display:inline-block;min-width:80px;border-bottom:5px solid #1450c8;color:#1450c8;line-height:1}
+.ans.txt{font-size:32px;line-height:40px;padding:12px 0;margin:6px 0}.part th{background:#1450c8;color:#fff}
 /* grown-ups */
 table{width:100%;border-collapse:collapse;background:#fff;color:#10224d;font-size:17px;border-radius:14px;overflow:hidden}
 td:nth-child(2){white-space:nowrap}td,th{padding:7px 6px;border-bottom:1px solid #d5e0f5}
@@ -168,10 +171,11 @@ td:first-child,th:first-child{text-align:left;padding-left:14px}
 .drive .o{width:52px;height:52px}
 .clk{width:400px;height:400px}.coin svg{width:98px;height:134px}
 .story{font-size:36px}.helping .story~.o{width:50px;height:50px;margin:3px 6px}.helping .story~.o b{line-height:50px;font-size:26px}.ans{padding:38px 0;font-size:76px}.ans.lg{font-size:60px}.ans svg{height:150px;max-width:150px}
-.ans.wide{padding:30px 0;margin:12px 0}#msg{font-size:42px;margin-top:22px}
+.pass{font-size:42px}.ans.wide{padding:30px 0;margin:12px 0}.ans.txt{font-size:40px;line-height:48px;padding:20px 0}.major{font-size:44px}.major svg{width:92px;height:92px}#msg{font-size:42px;margin-top:22px}
 }
 @media (orientation:landscape) and (min-width:800px) and (max-height:790px){.won.party svg{width:122px;height:159px}.party .mate svg{width:104px;height:135px}.party .mate{width:120px}}
 @media (max-width:500px){
+.major{font-size:24px;padding:8px 0;margin-bottom:12px}.major svg{width:66px;height:66px}.pass{font-size:23px;padding:10px 12px}.ans.txt{font-size:22px;line-height:28px;padding:10px 0}
 .taught .ans{font-size:38px}.taught .ans.lg{font-size:30px}
 h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 .kid,.kid svg{width:230px}.kid svg{height:299px}
@@ -184,6 +188,7 @@ h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 .ans{font-size:44px;line-height:60px;padding:20px 0;border-radius:18px}.ans.lg{font-size:32px}.ans svg{height:92px}.ans.wide svg{height:40px}
 .pad{font-size:32px}.rank{font-size:10px}table{font-size:14px}td,th{padding:5px 3px}.step{width:46px}
 }
+.tight .pass{font-size:27px;padding:10px 16px}.tighter .pass{font-size:23px;line-height:1.3;padding:8px 12px}
 /* Busy screens: fit() adds these only when something would run off the bottom */
 .tight #pics .o{width:42px;height:42px;margin:1px 5px}.tight #pics .story~.o b,.tight #pics .o b{line-height:42px;font-size:22px}.tight #pics{margin:8px 0}.tight #pics .plus{font-size:28px;line-height:24px}.tight #pics>svg{max-height:300px}.tight .ans{padding-top:14px;padding-bottom:14px}.tight #q{margin:4px 0}.tight #q .o{width:50px;height:50px}.tight #msg{margin-top:6px}
 .tighter #pics .o{width:32px;height:32px;margin:0 4px}.tighter #pics .story~.o b,.tighter #pics .o b{line-height:32px;font-size:18px}.tighter #pics>svg{max-height:230px}.tighter .ans{padding-top:6px;padding-bottom:6px}.tighter #words,.tighter .story{font-size:26px;margin-top:0;margin-bottom:4px}.tighter #pics{margin:4px 0}
@@ -193,7 +198,7 @@ h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 .leave{position:fixed;left:0;right:0;top:0;bottom:0;z-index:20;background:rgba(6,24,74,.88);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}.leave>div{width:92%;max-width:560px}.leave .side{width:42%;font-size:22px}
 @media (max-width:500px) and (max-height:700px){.kid,.kid svg{width:154px}.kid svg{height:200px}.grown{margin-top:12px;padding:14px 22px}.go{margin-bottom:12px}}
 @media (max-width:360px){.taught .ans.lg{font-size:20px}#zone{font-size:9px}.ans{font-size:36px}.ans.lg{font-size:26px}h1{font-size:28px}.stat{font-size:15px;padding:2px 8px;margin:3px 2px;line-height:36px}.stat svg{width:28px;height:28px;margin-right:3px}.snd{padding:6px 10px}.side{font-size:12px}.dots i{margin:0 1px}}
-@media (max-width:360px) and (max-height:600px){.kid,.kid svg{width:123px}.kid svg{height:160px}.go{padding:4px 0}}
+@media (max-width:360px) and (max-height:600px){.major{padding:4px 0;margin-bottom:8px}.major svg{width:52px;height:52px}.side{padding-top:6px;padding-bottom:6px}.kid,.kid svg{width:123px}.kid svg{height:160px}.go{padding:4px 0}}
 /* A phone held sideways: the question on the left, the answers on the right */
 @media (orientation:landscape) and (max-height:500px){
 #app{max-width:900px;padding:6px 12px}h1{font-size:26px;margin:2px 0;text-shadow:0 0 5px #0a2a78,0 0 5px #0a2a78,0 0 8px #0a2a78,0 0 8px #0a2a78}h2{margin:10px 0 4px}
@@ -209,6 +214,7 @@ h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 .taught .ans,.tighter.taught .ans,.taught .ans.wide{display:inline-block;width:30%;margin:2px 1% 8px;padding:3px 0;font-size:24px;line-height:34px}.taught .ans.lg{font-size:17px}.taught .ans svg,.tighter.taught .ans svg{height:32px}.taught .ans.wide svg{height:16px}.good:before{font-size:18px;line-height:18px;right:5px;top:2px}
 #msg{font-size:20px;line-height:24px;min-height:24px;margin-top:2px}#msg svg{width:26px;height:26px}.sub{font-size:16px}.how{font-size:20px;padding:3px 14px;margin:4px 0}.next,.tighter.taught .next{font-size:22px;line-height:36px;padding:4px 24px 4px 14px;margin-top:4px}#msg .next svg{width:32px;height:32px}
 .won svg,.won.party svg{width:92px;height:120px}.won.short svg{width:77px;height:100px}.party .mate svg{width:70px;height:91px}.party .mate{width:84px}.shelf{padding:4px 8px;margin:4px 0}.drive .o{width:28px;height:28px}.learn{font-size:14px;margin:3px 0}.learn b{display:inline-block;padding:1px 10px;margin:0 6px 0 0}.learn span{padding:2px 9px}.need{font-size:15px;margin-top:2px}
+.major{font-size:22px;padding:5px 0;margin:2px 1.5% 10px}.major svg{width:52px;height:52px}.pass,.tight .pass,.tighter .pass{font-size:18px;line-height:1.3;padding:8px 12px}.ans.txt,.tight .ans.txt,.tighter .ans.txt{font-size:19px;line-height:24px;padding:8px 0}.taught .ans.txt,.tighter.taught .ans.txt{display:block;width:96%;font-size:15px;line-height:18px;padding:2px 0;margin:2px auto 4px}
 .pad{font-size:26px;padding:6px 0;margin:4px 1%}.typed{font-size:34px;line-height:44px;margin-bottom:4px}.note{margin:4px 0}.tile{width:18%;height:112px;font-size:13px;padding:6px 0;margin:4px .7%}.tile svg{width:50px;height:50px;margin-bottom:3px}.pips{margin-top:4px}.pips i{width:6px;height:6px;margin:0 1px}.cheer{width:84px}.mate1{width:64px}.mate2{display:none}.pick{width:11%}.leave .side{width:36%}
 }
 @media (prefers-reduced-motion:reduce){.taught .good,.hint,.bit,.party svg,.party .star svg,.boom,.running svg,.landed svg,.pop,.flag{-webkit-animation:none;animation:none}.bit,.cheer,.spark,.fw{display:none}#ball{-webkit-transition:none;transition:none}}
@@ -331,7 +337,7 @@ function scene(){var i,x,s='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" 
 
 /* ---------- questions ---------- */
 /* Shown in the Grown-ups section. Raise the number and date with every update. */
-var VERSION='Version 12 (Dec 27, 2026)';
+var VERSION='Version 13 (Dec 27, 2026)';
 var SIZES=[5,10,15,20,30,50,100,200,500,999];
 function add(l){var m=SIZES[l],a=rand(1,m-1),b=rand(1,m-a);return {text:a+' + '+b,say:'What is '+a+' plus '+b+'?',pics:m<=20?fives(a,'apple')+(a+b<=5?' <span class="plus">+</span> ':'<div class="plus">+</div>')+fives(b,'ball'):'',answer:a+b,choices:numbers(a+b)};}
 function sub(l){var m=SIZES[l],a=rand(2,m),b=rand(1,a-1),p='';if(m<=20)for(var i=1;i<=a;i++)p+=obj('cookie',i>a-b?'x':'')+(i%5===0&&i<a?'<br>':'');return {text:a+' − '+b,say:'What is '+a+' take away '+b+'?',pics:p,answer:a-b,choices:numbers(a-b)};}
@@ -447,10 +453,205 @@ var MORE={
   var w=['It costs '+p+' cents. You pay '+d+'. How much change do you get?','It costs '+p+' cents. You give '+d+'. What is your change?','Something costs '+p+' cents. You pay '+d+'. How much do you get back?'];
   q={text:'',say:w[0],pics:money(p,b),answer:n,choices:e===1?mixed(n,[n-5,n-10].filter(function(v){return v>0;}),[n+5,n+10]):numbers(n),ways:w,tip:(b>1?'2 dollars is 200 cents.':'1 dollar is 100 cents.')+' Count up from '+p+'.',done:up>p&&up<b*100?line([p,up,b*100],['+'+(up-p),'+'+(b*100-up)]):line([p,b*100],['+'+n]),show:b*100+' − '+p+' = '+n+'¢',fact:n+' cents.'};return cents(q);}
 };
-var SUBJECTS=[{label:'Math',skills:[
+var SUBJECTS=[{label:'Math',icon:'math',skills:[
  {id:'count',name:'Counting',make:count},{id:'add',name:'Adding',make:add},{id:'sub',name:'Taking away',make:sub},{id:'big',name:'Which is bigger?',make:bigger},
  {id:'missing',name:'Missing number',make:missing},{id:'skip',name:'Skip counting',make:skip},{id:'tens',name:'Tens and ones',make:tens},{id:'story',name:'Story problems',make:story},
  {id:'shape',name:'Shapes',make:shape},{id:'clock',name:'Telling time',make:clock},{id:'measure',name:'Measuring',make:measure},{id:'coins',name:'Coins',make:coins}]}];
+
+/* ---------- reading ----------
+   10 skills, 10 levels each: every two levels share a word list, and the second one is harder.
+   The voice reads the question but never the word he has to read himself. Each question carries its own
+   ways, tip, show and fact, like math levels 8 to 10. tag tells questions apart, hear is the voice when it says more than the screen. */
+var PIC={
+ cat:'<path d="M14 26L16 6L28 16H36L48 6L50 26Q54 48 32 52Q10 48 14 26Z" fill="#f2a13c"/><circle cx="24" cy="29" r="4" fill="#222"/><circle cx="40" cy="29" r="4" fill="#222"/><path d="M29 37H35L32 41Z" fill="#d9536b"/><path d="M4 34L20 37M4 44L20 41M60 34L44 37M60 44L44 41" stroke="#fff" stroke-width="2"/>',
+ dog:'<ellipse cx="32" cy="32" rx="18" ry="21" fill="#b9793f"/><path d="M16 14Q4 18 6 38Q14 42 18 28ZM48 14Q60 18 58 38Q50 42 46 28Z" fill="#7d4a20"/><circle cx="25" cy="27" r="4" fill="#222"/><circle cx="39" cy="27" r="4" fill="#222"/><ellipse cx="32" cy="38" rx="6" ry="4" fill="#222"/><path d="M28 45H36V52Q32 58 28 52Z" fill="#e8627a"/>',
+ pig:'<path d="M12 20L10 6L24 12M52 20L54 6L40 12" fill="#e87f9d"/><circle cx="32" cy="33" r="23" fill="#f7a8bd"/><ellipse cx="32" cy="39" rx="11" ry="8" fill="#e87f9d"/><circle cx="28" cy="39" r="2.500" fill="#7a2f45"/><circle cx="36" cy="39" r="2.500" fill="#7a2f45"/><circle cx="23" cy="26" r="3.500" fill="#222"/><circle cx="41" cy="26" r="3.500" fill="#222"/>',
+ sun:'<path d="M32 2V62M2 32H62M11 11L53 53M53 11L11 53" stroke="#ffd23e" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="32" r="17" fill="#ffb400"/>',
+ hat:'<ellipse cx="32" cy="48" rx="29" ry="8" fill="#c0392b"/><path d="M16 46V16Q32 8 48 16V46Q32 52 16 46Z" fill="#e74c3c"/><path d="M16 38Q32 44 48 38V45Q32 51 16 45Z" fill="#fff"/>',
+ bed:'<path d="M4 12H10V54H4ZM54 28H60V54H54Z" fill="#8a5a2b"/><rect x="8" y="34" width="48" height="13" fill="#e74c3c"/><rect x="11" y="25" width="16" height="11" rx="4" fill="#fff"/><path d="M27 34Q27 27 36 27H54V36H27Z" fill="#4a90e2"/>',
+ bus:'<rect x="3" y="14" width="58" height="34" rx="6" fill="#ffc21a"/><path d="M8 20H18V31H8ZM22 20H32V31H22ZM36 20H46V31H36ZM50 20H59V31H50Z" fill="#cfe8fb"/><path d="M3 38H61" stroke="#222" stroke-width="3"/><circle cx="17" cy="49" r="7" fill="#222"/><circle cx="47" cy="49" r="7" fill="#222"/><circle cx="17" cy="49" r="3" fill="#ccc"/><circle cx="47" cy="49" r="3" fill="#ccc"/>',
+ cup:'<path d="M44 22H52Q60 22 60 32Q60 42 46 42" stroke="#4a90e2" stroke-width="6" fill="none"/><path d="M10 14H48L44 54H14Z" fill="#4a90e2"/><path d="M12 24H47" stroke="#fff" stroke-width="4"/>',
+ box:'<path d="M6 22L32 30V60L6 50Z" fill="#c98f4e"/><path d="M58 22L32 30V60L58 50Z" fill="#a8713a"/><path d="M6 22L32 14L58 22L32 30Z" fill="#7d4f22"/><path d="M6 22L32 30L24 38L0 29ZM58 22L32 30L40 38L64 29Z" fill="#e0ab6c"/>',
+ bug:'<path d="M14 24L4 16M12 36H2M14 48L4 56M50 24L60 16M52 36H62M50 48L60 56M26 12L20 3M38 12L44 3" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="16" r="10" fill="#222"/><ellipse cx="32" cy="38" rx="20" ry="22" fill="#e2352f"/><path d="M32 17V60" stroke="#222" stroke-width="3"/><circle cx="22" cy="32" r="4" fill="#222"/><circle cx="42" cy="32" r="4" fill="#222"/><circle cx="24" cy="47" r="4" fill="#222"/><circle cx="40" cy="47" r="4" fill="#222"/>',
+ pen:'<g transform="rotate(45 32 32)"><rect x="26" y="0" width="12" height="42" rx="3" fill="#1450c8" stroke="#fff" stroke-width="2"/><rect x="26" y="8" width="12" height="4" fill="#ffd23e"/><path d="M36 10H42V28" stroke="#ffd23e" stroke-width="3" fill="none"/><path d="M26 42H38L32 60Z" fill="#cfd6de" stroke="#fff"/><path d="M30 54H34L32 62Z" fill="#222"/></g>',
+ map:'<path d="M4 14L22 8L42 14L60 8V50L42 56L22 50L4 56Z" fill="#f4e6bd"/><path d="M22 8V50M42 14V56" stroke="#c9b27a" stroke-width="2"/><path d="M9 24Q20 18 24 32T46 34" stroke="#e2352f" stroke-width="3" fill="none" stroke-dasharray="5 4"/><path d="M45 28L55 38M55 28L45 38" stroke="#e2352f" stroke-width="4"/><path d="M8 44Q14 36 20 44Z" fill="#57b356"/>',
+ fan:'<circle cx="32" cy="24" r="22" fill="#e9eefb" stroke="#4a90e2" stroke-width="4"/><path d="M32 24Q18 20 20 8Q32 6 32 24Q44 12 52 24Q48 34 32 24Q34 40 22 42Q14 34 32 24Z" fill="#4a90e2"/><circle cx="32" cy="24" r="4" fill="#0a2a78"/><path d="M32 46V56" stroke="#4a90e2" stroke-width="5"/><rect x="18" y="55" width="28" height="7" rx="3" fill="#0a2a78"/>',
+ fish:'<path d="M44 32L62 16V48Z" fill="#f08a24"/><ellipse cx="27" cy="32" rx="25" ry="16" fill="#ffa63d"/><circle cx="14" cy="28" r="3.500" fill="#222"/><path d="M26 18Q34 32 26 46" stroke="#fff" stroke-width="4" fill="none"/>',
+ duck:'<path d="M12 36Q14 60 38 58Q60 56 60 32Q50 42 36 36Z" fill="#ffd23e"/><circle cx="24" cy="22" r="15" fill="#ffd23e"/><path d="M12 22L0 26L12 31Z" fill="#f08a24"/><circle cx="21" cy="18" r="3" fill="#222"/><path d="M32 44Q42 52 50 42" stroke="#e0a800" stroke-width="3" fill="none"/>',
+ frog:'<ellipse cx="32" cy="40" rx="25" ry="19" fill="#57b356"/><circle cx="18" cy="18" r="10" fill="#57b356"/><circle cx="46" cy="18" r="10" fill="#57b356"/><circle cx="18" cy="17" r="6" fill="#fff"/><circle cx="46" cy="17" r="6" fill="#fff"/><circle cx="18" cy="17" r="3" fill="#222"/><circle cx="46" cy="17" r="3" fill="#222"/><path d="M16 42Q32 56 48 42" stroke="#1d5c26" stroke-width="3" fill="none"/>',
+ drum:'<path d="M8 22V46Q32 60 56 46V22Z" fill="#e2352f"/><path d="M8 24L20 51L32 28L44 51L56 24" stroke="#ffd23e" stroke-width="3" fill="none"/><ellipse cx="32" cy="22" rx="24" ry="9" fill="#fff" stroke="#cfd6de" stroke-width="2"/><path d="M8 4L28 20M56 4L38 20" stroke="#c98f4e" stroke-width="4" stroke-linecap="round"/>',
+ flag:'<path d="M12 4V62" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><path d="M14 8Q28 2 38 8T60 8V36Q48 42 38 36T14 36Z" fill="#e2352f"/><path d="M14 22Q28 16 38 22T60 22" stroke="#fff" stroke-width="6" fill="none"/>',
+ crab:'<path d="M14 42L4 50M16 48L8 58M50 42L60 50M48 48L56 58M14 32L8 20M50 32L56 20" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/><path d="M2 18Q2 6 12 6L9 14L17 12Q18 22 8 23ZM62 18Q62 6 52 6L55 14L47 12Q46 22 56 23Z" fill="#e74c3c"/><ellipse cx="32" cy="40" rx="21" ry="14" fill="#e74c3c"/><path d="M26 28V20M38 28V20" stroke="#c0392b" stroke-width="3"/><circle cx="26" cy="18" r="4" fill="#222"/><circle cx="38" cy="18" r="4" fill="#222"/><path d="M25 43Q32 49 39 43" stroke="#7a1f16" stroke-width="3" fill="none"/>',
+ ship:'<path d="M2 38H62L52 56H12Z" fill="#8a3b2b"/><rect x="16" y="26" width="32" height="13" fill="#fff"/><path d="M20 10H28V26H20ZM34 10H42V26H34Z" fill="#e2352f"/><path d="M20 14H28M34 14H42" stroke="#222" stroke-width="4"/><circle cx="24" cy="32" r="2.500" fill="#1450c8"/><circle cx="32" cy="32" r="2.500" fill="#1450c8"/><circle cx="40" cy="32" r="2.500" fill="#1450c8"/><path d="M0 58Q8 52 16 58T32 58T48 58T64 58" stroke="#fff" stroke-width="4" fill="none"/>',
+ bell:'<path d="M32 6Q50 10 48 34L56 48H8L16 34Q14 10 32 6Z" fill="#ffd23e"/><circle cx="32" cy="54" r="6" fill="#c98a00"/><circle cx="32" cy="6" r="4" fill="#c98a00"/><path d="M14 40H50" stroke="#c98a00" stroke-width="3"/>',
+ sock:'<path d="M20 4H42V34L56 44Q62 56 48 60H36Q28 58 20 44Z" fill="#fff"/><path d="M20 12H42M20 21H42" stroke="#e2352f" stroke-width="5"/><path d="M50 40Q62 48 54 60H48Q46 50 50 40Z" fill="#e2352f"/>',
+ nest:'<ellipse cx="22" cy="28" rx="9" ry="12" fill="#a9d8f0"/><ellipse cx="42" cy="28" rx="9" ry="12" fill="#a9d8f0"/><ellipse cx="32" cy="26" rx="9" ry="12" fill="#c9e8f7"/><path d="M4 32Q32 42 60 32Q56 58 32 58Q8 58 4 32Z" fill="#8a5a2b"/><path d="M8 40L30 48M20 38L48 50M56 38L30 54M44 40L14 50" stroke="#c98f4e" stroke-width="3"/>',
+ lamp:'<path d="M20 6H44L56 34H8Z" fill="#ffd23e"/><path d="M32 34V54" stroke="#8a5a2b" stroke-width="6"/><rect x="18" y="53" width="28" height="7" rx="3" fill="#8a5a2b"/><path d="M46 34V44" stroke="#fff" stroke-width="2"/>',
+ ring:'<circle cx="32" cy="42" r="17" fill="none" stroke="#ffd23e" stroke-width="6"/><path d="M22 10H42L48 17L32 29L16 17Z" fill="#8fd9f5" stroke="#fff" stroke-width="2"/><path d="M16 17H48M26 10L32 29L38 10" stroke="#4aa8cf" stroke-width="1.500" fill="none"/>',
+ tree:'<path d="M27 38H37V62H27Z" fill="#8a5a2b"/><circle cx="20" cy="28" r="14" fill="#3f9e46"/><circle cx="44" cy="28" r="14" fill="#3f9e46"/><circle cx="32" cy="17" r="15" fill="#57b356"/>',
+ shell:'<path d="M32 58L6 30Q6 8 32 6Q58 8 58 30Z" fill="#f7b7a3"/><path d="M32 58L14 18M32 58L24 10M32 58V7M32 58L40 10M32 58L50 18" stroke="#d9826a" stroke-width="3"/><path d="M24 54H40V61H24Z" fill="#d9826a"/>',
+ clock:'<circle cx="32" cy="32" r="28" fill="#fff" stroke="#0a2a78" stroke-width="5"/><path d="M32 14V32L44 40" stroke="#1450c8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M32 8V11M56 32H53M32 56V53M8 32H11" stroke="#0a2a78" stroke-width="3"/>',
+ milk:'<path d="M16 22L24 8H42L50 22V60H16Z" fill="#fff"/><path d="M16 22H50" stroke="#8cc4f7" stroke-width="3"/><path d="M24 4H42V9H24Z" fill="#1450c8"/><rect x="16" y="32" width="34" height="16" fill="#1450c8"/><path d="M33 34Q41 42 33 46Q25 42 33 34Z" fill="#fff"/>',
+ hand:'<path d="M18 34V14Q21 9 24 14V8Q28 3 31 8V6Q35 2 38 7V12Q42 8 45 13V36L52 28Q59 27 57 33L44 54V62H22V54Q16 46 18 34Z" fill="#e0a578"/><path d="M24 14V30M31 8V29M38 12V30" stroke="#b87a4c" stroke-width="2"/>',
+ cake:'<path d="M32 4Q36 10 32 13Q28 10 32 4Z" fill="#ffb400"/><path d="M30 13H34V24H30Z" fill="#4a90e2"/><path d="M8 26Q8 22 14 22H50Q56 22 56 26V58H8Z" fill="#f7a8bd"/><path d="M8 26V34Q14 42 20 34Q26 42 32 34Q38 42 44 34Q50 42 56 34V26Q56 22 50 22H14Q8 22 8 26Z" fill="#fff"/><path d="M8 48H56" stroke="#d9536b" stroke-width="4"/>',
+ boat:'<path d="M4 44H60L50 58H14Z" fill="#e2352f"/><path d="M30 4V44" stroke="#8a5a2b" stroke-width="4"/><path d="M34 8L56 38H34Z" fill="#fff"/><path d="M26 14V38H8Z" fill="#ffd23e"/>',
+ kite:'<path d="M34 2L56 24L30 46L12 20Z" fill="#e2352f"/><path d="M34 2L30 46M12 20L56 24" stroke="#ffd23e" stroke-width="3"/><path d="M30 46Q18 50 24 56T14 63" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 48L28 54M18 56L26 60" stroke="#ffd23e" stroke-width="5"/>',
+ bike:'<circle cx="14" cy="42" r="12" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="42" r="12" fill="none" stroke="#fff" stroke-width="4"/><path d="M14 42L24 22H44L50 42M24 22L32 42H14M32 42L44 22L42 14H50M24 22L22 16M16 16H28" stroke="#e2352f" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+ snake:'<path d="M8 54Q8 40 24 42T46 40Q52 30 36 28T20 18Q22 8 40 10" stroke="#57b356" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M50 10L60 8M58 8L62 4M58 8L62 13" stroke="#e2352f" stroke-width="2"/><ellipse cx="44" cy="11" rx="10" ry="7" fill="#3f9e46"/><circle cx="46" cy="9" r="2" fill="#222"/>',
+ moon:'<path d="M42 4A28 28 0 1 0 60 44A23 23 0 0 1 42 4Z" fill="#ffe27a"/><circle cx="24" cy="30" r="4" fill="#e0b93a"/><circle cx="32" cy="46" r="3" fill="#e0b93a"/>',
+ book:'<path d="M32 14Q18 4 2 10V52Q18 46 32 56Q46 46 62 52V10Q46 4 32 14Z" fill="#fff" stroke="#0a2a78" stroke-width="3"/><path d="M32 14V56M8 20Q18 17 26 22M8 30Q18 27 26 32M38 22Q46 17 56 20M38 32Q46 27 56 30" stroke="#0a2a78" stroke-width="2.500" fill="none"/>',
+ key:'<circle cx="16" cy="32" r="12" fill="none" stroke="#ffd23e" stroke-width="7"/><path d="M28 32H60V44M48 32V42" stroke="#ffd23e" stroke-width="7" fill="none"/>',
+ house:'<path d="M10 30H54V60H10Z" fill="#f4e6bd"/><path d="M2 32L32 4L62 32Z" fill="#e2352f"/><rect x="27" y="42" width="11" height="18" fill="#8a5a2b"/><rect x="14" y="36" width="9" height="9" fill="#8cc4f7"/><rect x="42" y="36" width="9" height="9" fill="#8cc4f7"/>',
+ car:'<path d="M4 34L14 32L22 18H44L52 32L60 34V48H4Z" fill="#e2352f"/><path d="M24 22H31V32H19ZM34 22H42L47 32H34Z" fill="#cfe8fb"/><circle cx="17" cy="48" r="7" fill="#222"/><circle cx="47" cy="48" r="7" fill="#222"/><circle cx="17" cy="48" r="3" fill="#ccc"/><circle cx="47" cy="48" r="3" fill="#ccc"/>',
+ chair:'<path d="M14 4H22V60H14ZM42 36H50V60H42Z" fill="#a8713a"/><path d="M14 32H52V40H14Z" fill="#c98f4e"/><path d="M20 10H46V26H20Z" fill="#c98f4e"/><path d="M42 6H48V34H42Z" fill="#a8713a"/>',
+ apple:'<path d="M32 18C20 9 6 17 6 34C6 50 18 62 26 60Q32 57 38 60C46 62 58 50 58 34C58 17 44 9 32 18Z" fill="#e2352f"/><path d="M32 18Q31 9 36 3" stroke="#8a5a2b" stroke-width="4" fill="none"/><path d="M37 11Q46 2 54 7Q48 15 37 11Z" fill="#57b356"/>',
+ rocket:'<path d="M32 2Q48 16 44 44H20Q16 16 32 2Z" fill="#fff"/><path d="M20 32L8 50L20 46ZM44 32L56 50L44 46Z" fill="#e2352f"/><circle cx="32" cy="24" r="6" fill="#4a90e2" stroke="#0a2a78" stroke-width="2"/><path d="M24 45H40L32 63Z" fill="#ffb400"/>',
+ pencil:'<g transform="rotate(45 32 32)"><rect x="25" y="8" width="14" height="36" fill="#ffc21a"/><path d="M30 8V44M34 8V44" stroke="#e0a000" stroke-width="1.500"/><rect x="25" y="0" width="14" height="9" rx="3" fill="#f08a9b"/><path d="M25 44H39L32 62Z" fill="#e9bf8d"/><path d="M29.500 55H34.500L32 62Z" fill="#222"/></g>',
+ spider:'<path d="M24 30Q12 18 4 26M22 36Q10 32 2 42M24 42Q12 44 8 56M28 46Q20 54 20 62M40 30Q52 18 60 26M42 36Q54 32 62 42M40 42Q52 44 56 56M36 46Q44 54 44 62" stroke="#3a3350" stroke-width="3" fill="none"/><circle cx="32" cy="40" r="13" fill="#3a3350"/><circle cx="32" cy="24" r="9" fill="#5a4f7a"/><circle cx="28.500" cy="23" r="2.500" fill="#fff"/><circle cx="35.500" cy="23" r="2.500" fill="#fff"/><path d="M32 0V15" stroke="#fff" stroke-width="1.500"/>',
+ robot:'<path d="M32 2V10" stroke="#cfd6de" stroke-width="3"/><circle cx="32" cy="4" r="4" fill="#e2352f"/><rect x="16" y="10" width="32" height="22" rx="5" fill="#cfd6de"/><circle cx="25" cy="20" r="4" fill="#1450c8"/><circle cx="39" cy="20" r="4" fill="#1450c8"/><path d="M24 28H40" stroke="#222" stroke-width="2.500"/><rect x="14" y="35" width="36" height="19" rx="4" fill="#8fa0b5"/><path d="M6 36V50M58 36V50M24 54V62M40 54V62" stroke="#cfd6de" stroke-width="6" stroke-linecap="round"/><rect x="22" y="40" width="20" height="8" fill="#ffd23e"/>',
+ helmet:'<path d="M6 36Q4 6 34 6Q60 8 60 36L56 50H42L38 36H28L24 50H12Z" fill="#1450c8"/><path d="M30 6H38V30H30Z" fill="#fff"/><path d="M40 40H62M41 48H60M60 40V48" stroke="#cfd6de" stroke-width="4" fill="none"/>',
+ rainbow:'<path d="M4 52A28 28 0 0 1 60 52" fill="none" stroke="#e2352f" stroke-width="6"/><path d="M10 52A22 22 0 0 1 54 52" fill="none" stroke="#ffd23e" stroke-width="6"/><path d="M16 52A16 16 0 0 1 48 52" fill="none" stroke="#57b356" stroke-width="6"/><path d="M22 52A10 10 0 0 1 42 52" fill="none" stroke="#7a4fd0" stroke-width="6"/><ellipse cx="11" cy="54" rx="11" ry="7" fill="#fff"/><ellipse cx="53" cy="54" rx="11" ry="7" fill="#fff"/>',
+ banana:'<path d="M12 6Q8 46 54 52Q60 54 58 58Q22 66 6 38Q0 22 6 6Z" fill="#ffd23e"/><path d="M5 2H13V9H5ZM52 50L62 52L59 60L52 58Z" fill="#8a5a2b"/><path d="M10 20Q16 48 48 54" stroke="#e0a800" stroke-width="2.500" fill="none"/>',
+ pumpkin:'<path d="M30 14Q28 4 38 2L40 8Q36 8 37 15Z" fill="#3f7a35"/><ellipse cx="16" cy="37" rx="14" ry="21" fill="#f08a24"/><ellipse cx="48" cy="37" rx="14" ry="21" fill="#f08a24"/><ellipse cx="32" cy="37" rx="15" ry="23" fill="#ffa63d"/><path d="M32 15V60M22 20Q14 37 22 55M42 20Q50 37 42 55" stroke="#c96a10" stroke-width="2" fill="none"/>',
+ butterfly:'<path d="M30 30Q8 0 4 18Q2 34 28 34Q4 40 12 54Q24 60 31 38Z" fill="#7a4fd0"/><path d="M34 30Q56 0 60 18Q62 34 36 34Q60 40 52 54Q40 60 33 38Z" fill="#7a4fd0"/><circle cx="14" cy="20" r="4" fill="#ffd23e"/><circle cx="50" cy="20" r="4" fill="#ffd23e"/><circle cx="18" cy="46" r="3" fill="#ffd23e"/><circle cx="46" cy="46" r="3" fill="#ffd23e"/><path d="M32 20V52" stroke="#222" stroke-width="5" stroke-linecap="round"/><path d="M31 20Q28 8 22 6M33 20Q36 8 42 6" stroke="#222" stroke-width="2" fill="none"/>',
+ umbrella:'<path d="M32 6V54Q32 62 24 60Q19 58 20 52" stroke="#8a5a2b" stroke-width="4" fill="none"/><path d="M4 34Q6 6 32 6Q58 6 60 34Q52 26 46 34Q40 26 32 34Q24 26 18 34Q12 26 4 34Z" fill="#e2352f"/><path d="M32 6Q18 14 18 34M32 6Q46 14 46 34" stroke="#fff" stroke-width="2" fill="none"/>',
+ snowman:'<circle cx="32" cy="46" r="17" fill="#fff" stroke="#cfd6de" stroke-width="2"/><circle cx="32" cy="22" r="12" fill="#fff" stroke="#cfd6de" stroke-width="2"/><path d="M22 2H42V10H48V13H16V10H22Z" fill="#222"/><circle cx="28" cy="20" r="2" fill="#222"/><circle cx="36" cy="20" r="2" fill="#222"/><path d="M32 23L42 26L32 27Z" fill="#f08a24"/><path d="M21 31Q32 37 43 31" stroke="#e2352f" stroke-width="5" fill="none"/><circle cx="32" cy="43" r="2" fill="#222"/><circle cx="32" cy="51" r="2" fill="#222"/><path d="M16 42L3 32M48 42L61 32" stroke="#8a5a2b" stroke-width="3"/>',
+ sunflower:'<path d="M32 38V62M32 54Q20 44 16 52Q22 60 32 56M32 52Q44 42 48 50Q42 58 32 54" stroke="#3f9e46" stroke-width="4" fill="#57b356"/><g fill="#ffc21a"><ellipse cx="32" cy="7" rx="6" ry="8"/><ellipse cx="32" cy="37" rx="6" ry="8"/><ellipse cx="17" cy="22" rx="8" ry="6"/><ellipse cx="47" cy="22" rx="8" ry="6"/><ellipse cx="21" cy="11" rx="7" ry="7"/><ellipse cx="43" cy="11" rx="7" ry="7"/><ellipse cx="21" cy="33" rx="7" ry="7"/><ellipse cx="43" cy="33" rx="7" ry="7"/></g><circle cx="32" cy="22" r="11" fill="#7d4a20"/>'
+};
+PIC.cookie=ART.cookie;PIC.star=ART.star;PIC.trophy=ART.cup;PIC.football=ART.ball;
+/* [word, two look-alikes (or misspellings for the last two lists)] */
+var WORDS=[
+ ['cat cut can','dog dig dot','pig big pin','sun run sit','hat hot had','bed bad beg','bus but bug','cup cut cap','box fox bat','bug big hug','pen pan hen','map mop man','fan fin fun'],
+ ['fish dish fist','duck dust dock','frog from fog','drum drop dream','flag flat frog','crab crib grab','ship shop chip','bell ball belt','sock sick rock','nest next best','lamp limp land','ring rang king','star stay stir','tree three free','shell shelf smell','clock click block','milk mild silk','hand band hard'],
+ ['cake cage bake','boat boot bait','kite bite kit','bike bake like','snake snack shake','moon noon mood','book look boot','key they kit','house horse hose','car cart far','chair cheer hair'],
+ ['apple ankle April','cookie cooking rookie','rocket pocket racket','pencil pebble penguin','spider spinner speeder','robot rabbit rowboat','helmet hermit helpful','trophy travel trouble'],
+ ['football footstep baseball','rainbow raincoat elbow','banana bandana bonanza','pumpkin pumping napkin','butterfly butterfish butternut','umbrella umpire unreal','snowman snowmen showman','sunflower sunshower cauliflower']];
+var SPELL={apple:['appel','aple'],cookie:['cookee','cooke'],rocket:['roket','rockit'],pencil:['pensil','pencel'],spider:['spyder','spidr'],robot:['robbot','robut'],helmet:['helmit','hellmet'],trophy:['trofy','trophie'],football:['futball','footbal'],rainbow:['ranebow','rainbo'],banana:['bannana','bananna'],pumpkin:['pumkin','pumpken'],butterfly:['buterfly','butterfli'],umbrella:['umbrela','umbrilla'],snowman:['snoman','snowmin'],sunflower:['sunflowr','sonflower']};
+var RHYMES=[
+ ['cat hat bat mat','sun run fun bun','pig big dig wig','bed red fed','pen ten hen men','cup pup','box fox','bug hug rug mug','pan fan man can','pot hot dot','top hop mop','cab tab'],
+ ['ball tall fall wall','duck truck luck','sock clock rock block','ring king sing wing','bell shell tell well','ship trip chip flip','nest best west rest','lamp camp stamp','jump bump','fish dish wish','hand sand band','pink drink sink'],
+ ['cake lake snake make','bike like hike','kite bite white','boat coat goat','moon spoon soon','tree bee free','car star jar','day play say','nose rose','name game came','ride side wide'],
+ ['blue shoe zoo new','bear chair hair where','fly pie high','snow go toe','late eight wait','red said head','sun done one','bird third heard','light kite white','train plane','four door more','green bean'],
+ ['jelly belly smelly','kitten mitten','candle handle','pickle tickle nickel','butter flutter','station vacation','bunny money funny','feather weather leather','yellow fellow','table cable','flower tower power','letter better sweater','rocket pocket']];
+var SIGHT=['the and can see you me go my is it we not','like said was are he she they have with this want went','what when where who some come could after again every how then','because friend people always around before should little pretty many once their','thought enough laugh different beautiful together important believe through answer favorite special'];
+var SENT=[
+ ['The dog can _.|run|red|hat','I see a big _.|cat|up|ran','The sun is _.|hot|hop|hat','I can _ the ball.|hit|hot|him','The cat sat on the _.|mat|met|sad','We _ on the bus.|got|gum|big','The pig is in the _.|mud|mad|ran','Mom has a red _.|hat|hit|not','I _ ten fish.|see|sat|so','My bed is _.|big|bug|beg','The fox can _.|dig|dot|den','I put my hat _.|on|an|is'],
+ ['The frog can _ high.|jump|lamp|just','I kick the ball at the _.|game|got|gave','The fish can _.|swim|swam|sand','I drink cold _.|milk|mask|hand','The bell will _.|ring|rang|song','She has a black _.|sock|sick|sing','The duck is in the _.|pond|pant|plus','A bird sat in its _.|nest|next|neck','I brush my _.|teeth|tenth|them','He _ the ball to me.|kicks|king|kite','We can _ a song.|sing|ring|thing','The truck is _ fast.|very|every|over'],
+ ['The snake hid under a _.|rock|rode|rained','It will rain, so take your _.|coat|goat|cut','The moon comes out at _.|night|nice|neck','I ate cake at the _.|party|pretty|part','The boat will float on the _.|lake|like|late','Please shut the _.|door|down|does','We read a _ at bedtime.|story|stare|stormy','The coach blew the _.|whistle|winter|while','The baby is asleep, so be _.|quiet|quilt|queen','I had to wait my _.|turn|torn|tune','The kite flew up in the _.|sky|skin|shy','Ice cream is _ and sweet.|cold|called|could'],
+ ['The team was happy because they _.|won|lost|fell','I wore gloves because my hands were _.|cold|warm|clean','She was thirsty, so she drank some _.|water|bread|sand','It was dark, so Dad turned on the _.|light|snow|rain','The ice melted because it was too _.|hot|cold|dark','He was tired, so he went to _.|bed|school|lunch','The plant died because nobody _ it.|watered|painted|counted','I washed my hands before I _ dinner.|ate|slept|wore','My shoes were muddy, so I took them _.|off|up|over','The bike was broken, so we _ it.|fixed|rode|sang','She whispered so she would not _ the baby.|wake|feed|paint','We were late, so we had to _.|hurry|rest|wait'],
+ ['Although it was raining, the team kept _.|playing|played|player','The detective looked for clues to _ the mystery.|solve|spill|borrow','A desert gets very little _.|rain|sand|sun','It was so quiet that I could hear the clock _.|ticking|shouting|melting','She practiced every day, so her playing _.|improved|disappeared|froze','Bees collect nectar to make _.|honey|milk|silk','He was nervous before the game, but soon he felt _.|calm|worried|scared','The puppy was so _ that it chewed my shoe.|playful|sleepy|polite','We recycle paper instead of _ it away.|throwing|keeping|reading','The bridge was unsafe, so the workers _ it.|repaired|crossed|admired','The audience clapped because the show was _.|wonderful|terrible|canceled','Penguins have wings, but they cannot _.|fly|swim|walk']];
+/* story | question = answer / wrong / wrong = the sentence that shows it */
+var TALES=[
+ ['Sam has a dog. The dog is Max. Max can run.|Who is Max?=a dog/a cat/a man=The dog is Max.|What can Max do?=run/nap/dig=Max can run.',
+  'The cat sat on the bed. It is a red bed. The cat had a nap.|What color is the bed?=red/tan/pink=It is a red bed.|Where did the cat sit?=on the bed/in a box/on a mat=The cat sat on the bed.|What did the cat do?=had a nap/had a bath/ran a lot=The cat had a nap.',
+  'Dan got a hat. The hat is too big. Dan is sad.|What did Dan get?=a hat/a bat/a cup=Dan got a hat.|How does Dan feel?=sad/glad/hot=Dan is sad.',
+  'A bug is in the cup. Mom is not glad. Mom lets the bug out.|Where is the bug?=in the cup/on the rug/in a box=A bug is in the cup.|Who lets the bug out?=Mom/Dad/Sam=Mom lets the bug out.',
+  'We go to the game. It is hot. I get a cup of ice.|Where do we go?=to the game/to bed/to the vet=We go to the game.|What do I get?=a cup of ice/a hot dog/a red hat=I get a cup of ice.'],
+ ['Mia has a red bike. She rides it to school. Her dog runs next to her.|How does Mia get to school?=on a bike/on a bus/in a car=She rides it to school.|Who runs next to Mia?=her dog/her dad/her cat=Her dog runs next to her.',
+  'Ben kicks the ball. It lands in a big tree. His dad gets it down.|Where does the ball land?=in a tree/in a lake/on a truck=It lands in a big tree.|Who gets the ball down?=his dad/his mom/Ben=His dad gets it down.',
+  'The duck has five eggs. One egg cracks. Out comes a baby duck.|How many eggs does the duck have?=five/one/ten=The duck has five eggs.|What comes out of the egg?=a baby duck/a frog/a fish=Out comes a baby duck.',
+  'It is cold and wet. Jan puts on her coat and boots. Then she jumps in the mud.|What does Jan put on?=a coat and boots/a hat and socks/a mask=Jan puts on her coat and boots.|Where does Jan jump?=in the mud/in the lake/on the bed=Then she jumps in the mud.',
+  'Dad and I bake a cake. I drop an egg on the rug. The dog licks it up.|What do they bake?=a cake/a pie/a ham=Dad and I bake a cake.|Who licks up the egg?=the dog/Dad/the cat=The dog licks it up.'],
+ ['The blue team was losing by two points. Kim threw the ball to Jo. Jo ran all the way to the end zone. The blue team won!|Who ran to the end zone?=Jo/Kim/the coach=Jo ran all the way to the end zone.|Who threw the ball?=Kim/Jo/the coach=Kim threw the ball to Jo.|How did the game end?=The blue team won./The blue team lost./It started to rain.=The blue team won!',
+  'Every morning, Grandpa feeds the birds. He puts seeds in a little house by the window. A squirrel tries to eat them too.|When does Grandpa feed the birds?=in the morning/at night/at lunch=Every morning, Grandpa feeds the birds.|What does Grandpa put in the little house?=seeds/bread/water=He puts seeds in a little house by the window.|Who else wants the seeds?=a squirrel/a mouse/a cat=A squirrel tries to eat them too.',
+  'Lily planted a seed in a pot. She gave it water and put it in the sun. Two weeks later, a green leaf popped up.|Where did Lily put the pot?=in the sun/under her bed/in a box=She gave it water and put it in the sun.|What popped up?=a green leaf/a red flower/a worm=Two weeks later, a green leaf popped up.',
+  'Owen lost his tooth at school. His teacher put it in a tiny box. He held the box all the way home.|What did Owen lose?=a tooth/a shoe/a book=Owen lost his tooth at school.|Who put it in a box?=his teacher/his mom/his friend=His teacher put it in a tiny box.',
+  'A turtle and a rabbit had a race. The rabbit stopped to take a nap. The turtle kept going and won.|Why did the rabbit lose?=It took a nap./It got lost./It fell down.=The rabbit stopped to take a nap.|Who won the race?=the turtle/the rabbit/nobody=The turtle kept going and won.'],
+ ['Nora packed a towel, sunglasses, and a bucket. She could hear the waves from the car.|Where is Nora going?=to the beach/to school/to the store=She could hear the waves from the car.',
+  'Max looked at his test and smiled. He ran all the way home to show his dad.|How did Max do on the test?=He did well./He did badly./He missed it.=Max looked at his test and smiled.|Why did Max run home?=to show his dad/to eat lunch/to get a book=He ran all the way home to show his dad.',
+  'The sky turned dark. People opened their umbrellas and ran inside.|What is happening?=It is raining./It is getting hot./A game is starting.=People opened their umbrellas and ran inside.',
+  'Ella blew out seven candles. Everyone clapped and sang.|What are they celebrating?=a birthday/a big win/a new school=Ella blew out seven candles.|How old is Ella?=seven/six/ten=Ella blew out seven candles.',
+  'Theo rubbed his eyes and yawned. His book slipped out of his hands.|How does Theo feel?=sleepy/angry/hungry=Theo rubbed his eyes and yawned.',
+  'The crowd stood up and cheered. There were three seconds left. Coach called one last play.|Where are they?=at a game/at the zoo/at home=Coach called one last play.|How much time is left?=three seconds/three minutes/three hours=There were three seconds left.',
+  'Ana put on her thick coat, her scarf, and her mittens. Then she grabbed her sled.|What is the weather like?=cold and snowy/hot and sunny/warm and rainy=Then she grabbed her sled.'],
+ ['Octopuses have eight arms and three hearts. When they are scared, they squirt dark ink. The ink hides them while they swim away.|How many hearts does an octopus have?=three/eight/one=Octopuses have eight arms and three hearts.|Why do octopuses squirt ink?=to hide/to eat/to sleep=The ink hides them while they swim away.',
+  'Long ago, football helmets were made of leather. They did not protect players very well. Today, helmets are made of hard plastic with soft pads inside.|What were old helmets made of?=leather/plastic/metal=Long ago, football helmets were made of leather.|What was wrong with the old helmets?=They were not safe./They were too loud./They were too heavy.=They did not protect players very well.',
+  'Bats sleep upside down during the day. At night they hunt for bugs. They find their way in the dark by listening to echoes.|When do bats hunt?=at night/in the morning/at noon=At night they hunt for bugs.|How do bats find their way?=by listening/by smelling/with a light=They find their way in the dark by listening to echoes.',
+  'A cactus can live for months without rain. It stores water in its thick stem. Its sharp spines keep thirsty animals away.|Where does a cactus store water?=in its stem/in its spines/in its flowers=It stores water in its thick stem.|What do the spines do?=keep animals away/soak up water/make seeds=Its sharp spines keep thirsty animals away.',
+  'The moon does not make its own light. It reflects light from the sun. That is why we can see it at night.|Where does moonlight come from?=the sun/the stars/the Earth=It reflects light from the sun.']];
+var PAIRS=[
+ ['hot cold','big little','up down','in out','yes no','on off','day night','stop go','happy sad','wet dry'],
+ ['fast slow','open shut','old new','high low','full empty','hard soft','long short','clean dirty','thick thin','first last'],
+ ['early late','push pull','over under','strong weak','near far','win lose','asleep awake','heavy light','give take','before after','rough smooth'],
+ ['big large','fast quick','happy glad','begin start','end finish','sick ill','shout yell','jump leap','rock stone','road street','smart clever','angry mad'],
+ ['enormous huge','tired sleepy','choose pick','hurry rush','silent quiet','ancient old','difficult hard','simple easy','afraid scared','strange odd','reply answer','brave bold']];
+/* one, more than one, a wrong form   or   today, yesterday, a wrong form */
+var FORMS=[
+ ['cat cats cates','dog dogs doges','bug bugs buges','hat hats hates','cup cups cupes','pig pigs piges','bed beds bedes','car cars cares','frog frogs froges','ring rings ringes','book books bookes'],
+ ['box boxes boxs','fox foxes foxs','bus buses buss','dish dishes dishs','glass glasses glasss','lunch lunches lunchs','brush brushes brushs','dress dresses dresss','wish wishes wishs','peach peaches peachs'],
+ ['foot feet foots','tooth teeth tooths','mouse mice mouses','man men mans','child children childs','goose geese gooses','baby babies babys','leaf leaves leafs','puppy puppies puppys','penny pennies pennys','wolf wolves wolfs'],
+ ['run ran runned','go went goed','see saw seed','eat ate eated','sit sat sitted','win won winned','jump jumped jumpt','play played playd','make made maked','come came comed','get got getted'],
+ ['throw threw throwed','catch caught catched','bring brought bringed','teach taught teached','write wrote writed','fly flew flied','buy bought buyed','begin began beginned','know knew knowed','sing sang singed','swim swam swimmed','break broke breaked']];
+var START={abc:4,sound:2,word:1,sight:1};
+function one(a){return a[rand(0,a.length-1)];}
+function ABC(i){return String.fromCharCode(65+i);}
+function some2(a,not){return shuffle(a.filter(function(x){return not.indexOf(x)<0;})).slice(0,2);}
+/* The harder half of each pair of levels mixes in the next list. */
+function step2(l){return Math.min(4,(l>>1)+(l%2?rand(0,1):0));}
+/* Every picture sits on a light tile, so white and blue ones show up anywhere. */
+function tiled(w,size){return draw(64,64,'<rect width="64" height="64" rx="11" fill="#b5dafc"/><g transform="translate(5,5) scale(.84)">'+PIC[w]+'</g>',size);}
+function pict(w){return tiled(w,'width="160" height="160"');}
+/* Finish off a reading question: o.no are the two wrong choices. */
+function rq(o){o.text=o.text||'';o.pics=o.pics||'';o.words=true;o.say=o.ways[0];o.choices=shuffle([o.answer].concat(o.no));delete o.no;return o;}
+function spelled(w){return w.toUpperCase().split('').join(', ')+'. '+w+'.';}
+var READ={
+ abc:function(l){var i,a,b,w,all,n;
+  if(l<2){i=l?one([1,3,15,16,12,13,20,21,22,8,9,11,5,19]):rand(0,25);a=ABC(i);b=a.toLowerCase();var twin={b:'dp',d:'bp',p:'qb',q:'pg',m:'nw',n:'mu',u:'nv',v:'uw',w:'vm',i:'jt',j:'ig',l:'it',f:'tk',t:'fl'}[b];
+   return rq({text:a,tag:a+l,ways:['Find the small letter.','Which small letter matches?','Tap the matching small letter.'],answer:b,no:l?twin.split(''):some2('abcdefghjkmnopqrstuvwxyz'.split(''),[b].concat((twin||'').split(''))),tip:'Look at the shape of the letter.',show:a+' '+b,fact:a+'.'});}
+  if(l<5){i=rand(0,22);n=[0,0,3,0,1+rand(0,1)][l];w=[0,1,2,3].map(function(x){return ABC(i+x);});b=w[n];all=w.slice();all[n]='?';
+   return rq({text:all.join(' '),tag:i+'/'+n,ways:l===2?['What letter comes next?','Which letter is next?','Say the alphabet. What comes next?']:l===3?['What letter comes before?','Which letter comes first?','What letter goes at the start?']:['What letter is missing?','Which letter goes in the gap?','Find the missing letter.'],answer:b,no:some2([i-2,i-1,i+4,i+5].filter(function(x){return x>=0&&x<26;}).map(ABC),[b]),tip:'Say the alphabet.',show:w.join(' '),fact:w.join(', ')+'.'});}
+  all=['apple ball cat dog egg fish goat hat ice jam kite lamp moon nest pig queen ring sun tree van wind zoo','ball bed big boat bus/cat clock cup cake chair/dig dog drum duck day/farm fish frog five fun/hand hen hill hop hut/men milk moon map mud/pan pen pig pond pup','stable star step stone stump/brave bread brick broom brush/plane please plink plot plum/trace tree trip trot truck/clap clever click clock club','camel candle carrot castle cat/party paste path pack page/match mask map magic mail/lamp land lake lane late'][Math.min(3,l-5)].split('/');
+  w=shuffle(one(all).split(' ')).slice(0,3);n=l===9?1:0;a=w.slice().sort()[n?2:0];
+  return rq({tag:w.slice().sort().join(),ways:n?['Which word comes last in ABC order?','In ABC order, which word is last?','Put them in ABC order. Which word is last?']:['Which word comes first in ABC order?','In ABC order, which word is first?','Put them in ABC order. Which word is first?'],answer:a,no:w.filter(function(x){return x!==a;}),tip:l===5?'Look at the first letter of each word.':'The first letters match. Look at the letters after them.',show:w.slice().sort().join(', '),fact:'The '+(n?'last':'first')+' word is '+a+'.'});},
+ sound:function(l){var t=l>>1,w,a,no,kind=['start','end','middle','start','end'][t],q,like={c:'ksqg',k:'cqg',s:'czx',x:'sz',b:'pd',p:'b',d:'t',g:'jkc',m:'n',n:'m',f:'vp',h:'',j:'g',r:'w',t:'d',l:'',u:'ao',a:'eu',e:'ia',i:'e',o:'ua'};
+  if(t===0){w=one('cat dog pig sun hat bed bus map fan fish duck lamp ring moon book kite nest milk hand'.split(' '));a=w.charAt(0);}
+  if(t===1){w=one('cat dog pig sun hat bed bus cup bug pen map fan frog drum crab ship flag'.split(' '));a=w.slice(-1);}
+  if(t===2){w=one('cat pig sun hat bed bus cup box bug pen map fan drum crab ship sock lamp nest hand milk'.split(' '));a=w.match(/[aeiou]/)[0];}
+  if(t===3){w=one('frog drum flag crab ship star tree shell clock snake chair spider'.split(' '));a=w.slice(0,2);}
+  if(t===4){w=one('fish duck sock nest lamp ring bell shell clock milk hand'.split(' '));a=w.slice(-2);}
+  no=t<2?some2('bcdfghjklmnprst'.split(''),[a].concat(like[a].split(''))):t===2?some2('aeiou'.split(''),[a].concat(l%2?[]:like[a].split(''))):t===3?some2(l%2&&/[rl]$/.test(a)?['br','cr','dr','fr','gr','tr','bl','cl','fl','sl']:['ch','sh','fr','dr','fl','cl','cr','sn','st','tr','sp'],[a].concat({ch:['sh','tr'],sh:['ch'],tr:['ch','dr'],dr:['tr'],cr:['gr'],gr:['cr'],fl:['fr']}[a]||[])):some2(['sh','ck','st','mp','ng','ll','lk','nd'],[a].concat({nd:['ng'],ng:['nd']}[a]||[]));
+  var many=a.length>1?'letters does':'letter does',ways=kind==='middle'?['What vowel is in the middle?','Which vowel do you hear?','Which vowel is in this word?']:kind==='start'?['What '+many+' it start with?','Which '+many+' it begin with?','How does the word start?']:['What '+many+' it end with?','Which '+many+' it finish with?','How does the word end?'];
+  return rq({pics:pict(w),name:w,tag:w+t,ways:ways,hear:ways.map(function(x){return w+'. '+x;}),answer:a,no:no,tip:'Say the word slowly. Listen to the '+kind+'.',show:w,fact:w+'. It '+(kind==='start'?'starts with ':kind==='end'?'ends with ':'has the letter ')+a.toUpperCase().split('').join(', ')+'.'});},
+ word:function(l){var t=l>>1,W=WORDS[t].map(function(x){return x.split(' ');}),x=one(W),w=x[0],no,labels={};
+  if(rand(0,1)){no=W.map(function(y){return y[0];});if(l%2)no.sort(function(a,b){return (b.charAt(0)===w.charAt(0))-(a.charAt(0)===w.charAt(0));});no=l%2?some2(no.filter(function(y){return y!==w;}).slice(0,4),[w]):some2(no,[w]);
+   [w].concat(no).forEach(function(y){labels[y]=tiled(y);});return rq({text:w,name:w,tag:w+'pic',ways:['Read the word. Find the picture.','Which picture matches the word?','Read it. Tap the picture.'],answer:w,no:no,labels:labels,tip:'Say each letter sound. Then say them together.',done:pict(w),show:w,fact:'The word is '+w+'.'});}
+  return rq({pics:pict(w),name:w,tag:w+'word',ways:['Which word matches the picture?','Find the word for the picture.','What is this? Tap the word.'],answer:w,no:l%2?x.slice(1):some2(W.map(function(y){return y[0];}),[w]),tip:'Read each word slowly.',show:w,fact:'The word is '+w+'.'});},
+ rhyme:function(l){var F=RHYMES[l>>1].map(function(x){return x.split(' ');}),f=one(F),p=shuffle(f.slice()),no=shuffle(F.filter(function(x){return x!==f;})).slice(0,2).map(one),near;
+  /* The harder level offers a word that starts the same but does not rhyme. */
+  if(l%2){near=[];F.forEach(function(x){if(x!==f)x.forEach(function(y){if(y.charAt(0)===p[0].charAt(0))near.push(y);});});if(near.length){no=[one(near),no[0]];if(F.some(function(x){return x.indexOf(no[0])>=0&&x.indexOf(no[1])>=0;}))no[1]=one(F.filter(function(x){return x!==f&&x.indexOf(no[0])<0;})[0]);}}
+  return rq({text:p[0],tag:p[0],ways:['Which word rhymes with this?','Find the word that rhymes.','Which word ends with the same sound?'],answer:p[1],no:no,tip:'Rhymes sound the same at the end.',show:p[0]+', '+p[1],fact:p[0]+', '+p[1]+'. They rhyme.'});},
+ sight:function(l){var t=l>>1,L=SIGHT[t].split(' '),w=one(L),all=SIGHT.slice(0,Math.max(2,t+1)).join(' ').split(' ').filter(function(x){return x!==w;}),no;
+  function near(x){var s=0,i;if(x.charAt(0)===w.charAt(0))s+=3;if(x.slice(-1)===w.slice(-1))s+=1;for(i=0;i<x.length;i++)if(w.indexOf(x.charAt(i))>=0)s+=0.5;return s-Math.abs(x.length-w.length);}
+  no=l%2?some2(all.sort(function(a,b){return near(b)-near(a);}).slice(0,3),[]):some2(L,[w]);
+  return rq({mute:w.toUpperCase(),tag:w,ways:['Tap the word you hear.','Find the word you hear.','Which word do you hear?'],hear:['Tap the word '+w+'.','Find the word '+w+'.','Listen for the word '+w+'.'],answer:w,no:no,tip:'Listen again. Look at the first letter.',show:w,fact:'The word is '+w+'.'});},
+ spell:function(l){var t=l>>1,w=one(WORDS[t])
+  .split(' ')[0],i,a,at;
+  if(t>2)return rq({pics:pict(w),name:w,tag:w,ways:['Which one is spelled right?','Find the right spelling.','Tap the word that is spelled right.'],hear:['Which one is spelled right?','Find the right spelling.','Tap the word that is spelled right.'].map(function(x){return w+'. '+x;}),answer:w,no:SPELL[w].slice(),tip:'Say the word slowly. Listen for each sound.',show:w,fact:spelled(w)});
+  at=t===0&&l%2===0?w.search(/[aeiou]/):rand(t?1:0,w.length-1);if(t===2)at=w.search(/[aeiou]/);a=w.charAt(at);
+  return rq({pics:pict(w),name:w,text:w.slice(0,at)+'_'+w.slice(at+1),tag:w+at,ways:['What letter is missing?','Which letter goes in the gap?','Find the missing letter.'],hear:['What letter is missing?','Which letter goes in the gap?','Find the missing letter.'].map(function(x){return w+'. '+x;}),answer:a,no:some2(/[aeiou]/.test(a)?['a','e','i','o','u']:'bdfglmnprst'.split(''),[a].concat({c:['s'],k:['g'],s:[]}[a]||[])),tip:'Say the word slowly. Listen for each sound.',show:w,fact:spelled(w)});},
+ sent:function(l){var x=one(SENT[step2(l)]).split('|'),full=x[0].replace('_',x[1]);
+  return rq({pics:'<div class="pass">'+x[0].replace('_','<span class="gap">?</span>')+'</div>',tag:x[0],ways:['Which word fits?','Pick the word that fits.','Which word finishes the sentence?'],answer:x[1],no:x.slice(2),tip:'Try each word in the sentence.',done:'<div class="pass">'+x[0].replace('_','<b>'+x[1]+'</b>')+'</div>',show:x[1],fact:full});},
+ tale:function(l){var x=one(TALES[step2(l)]).split('|'),y=one(x.slice(1)).split('='),c=y[1].split('/'),lit='<div class="pass tale">'+x[0].replace(y[2],'<b>'+y[2]+'</b>')+'</div>';
+  return rq({pics:'<div class="pass tale">'+x[0]+'</div>',tag:x[0]+y[0],ways:[y[0]],answer:c[0],no:c.slice(1),wide:true,aid:lit,tip:'Look in the story for the answer.',done:lit,show:c[0],fact:y[2]});},
+ opp:function(l){var t=step2(l),p=PAIRS[t].map(function(x){return x.split(' ');}),x=one(p),i=rand(0,1),same=t>2,no=shuffle(p.filter(function(y){return y!==x;})).slice(0,2).map(one);
+  return rq({text:x[i],tag:x[i],ways:same?['Which word means the same?','Find the word that means the same.','Which word could take its place?']:['Which word is the opposite?','Find the opposite.','Tap the word that means the opposite.'],answer:x[1-i],no:no,tip:same?'Find a word that means almost the same thing.':'Think of the word that is as different as can be.',show:x[i]+', '+x[1-i],fact:x[0].charAt(0).toUpperCase()+x[0].slice(1)+' and '+x[1]+(same?' mean the same.':' are opposites.')});},
+ gram:function(l){var t=step2(l),x=one(FORMS[t]).split(' '),past=t>2,a=past?'Today I '+x[0]+'. Yesterday I ':'One '+x[0]+', two ';
+  return rq({pics:'<div class="pass">'+a+'<span class="gap">?</span>.</div>',tag:x[0],ways:past?['Which word is right?','It already happened. Which word fits?','Which word goes with yesterday?']:['Which word is right?','There is more than one. Which word fits?','Which word means more than one?'],answer:x[1],no:[x[0],x[2]],tip:past?'It already happened. How does the word change?':'There is more than one. How does the word change?',done:'<div class="pass">'+a+'<b>'+x[1]+'</b>.</div>',show:x[1],fact:a+x[1]+'.'});}
+};
+ICONS.abc='<text x="32" y="45" font-size="36" font-weight="bold" text-anchor="middle" fill="#1450c8">Aa</text>';
+ICONS.sound='<path d="M22 24Q22 8 36 8Q50 8 50 24Q50 34 42 38Q38 40 38 48Q36 58 28 56Q22 54 23 48M30 24Q30 16 36 16Q42 16 42 24" stroke="#1450c8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 20Q3 28 8 36M15 24Q12 28 15 32" stroke="#e0a800" stroke-width="4" fill="none" stroke-linecap="round"/>';
+ICONS.word='<text x="32" y="60" font-size="22" font-weight="bold" text-anchor="middle" fill="#1450c8">cat</text><g transform="translate(12,0) scale(.62)">'+PIC.cat+'</g>';
+ICONS.sight='<rect x="4" y="16" width="56" height="32" rx="8" fill="#1450c8"/><text x="32" y="40" font-size="22" font-weight="bold" text-anchor="middle" fill="#fff">the</text>';
+ICONS.rhyme='<g transform="translate(-1,6) scale(.5)">'+PIC.cat+'</g><g transform="translate(33,6) scale(.5)">'+PIC.hat+'</g><text x="32" y="59" font-size="16" font-weight="bold" text-anchor="middle" fill="#1450c8">c<tspan fill="#d97a00">at</tspan> h<tspan fill="#d97a00">at</tspan></text>';
+ICONS.spell='<g transform="translate(14,-2) scale(.55)">'+PIC.pencil+'</g><text x="32" y="58" font-size="24" font-weight="bold" text-anchor="middle" fill="#1450c8">c_t</text>';
+ICONS.sent='<path d="M6 16H58M6 32H26M46 32H58M6 48H42" stroke="#1450c8" stroke-width="7" stroke-linecap="round"/><rect x="29" y="24" width="14" height="16" rx="4" fill="#ffc21a"/>';
+ICONS.tale=PIC.book;
+ICONS.opp='<path d="M6 22H46M46 22L34 10M46 22L34 34" stroke="#1450c8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M58 46H18M18 46L30 34M18 46L30 58" stroke="#e0a800" stroke-width="7" fill="none" stroke-linecap="round"/>';
+ICONS.gram='<g transform="translate(-2,14) scale(.42)">'+PIC.dog+'</g><path d="M26 28H34M31 23L36 28L31 33" stroke="#1450c8" stroke-width="3" fill="none"/><g transform="translate(37,4) scale(.4)">'+PIC.dog+'</g><g transform="translate(37,32) scale(.4)">'+PIC.dog+'</g>';
+ICONS.math='<path d="M17 6V28M6 17H28M37 17H58M10 40L25 55M25 40L10 55M37 42H58M37 53H58" stroke="#1450c8" stroke-width="6.500" stroke-linecap="round"/>';
+ICONS.reading=PIC.book;
+SUBJECTS.push({label:'Reading',icon:'reading',skills:[['abc','Letters'],['sound','Sounds'],['word','Read words'],['sight','Hear and find'],['rhyme','Rhymes'],['spell','Spelling'],['sent','Finish it'],['tale','Stories'],['opp','Word meanings'],['gram','Word changes']].map(function(x){return {id:x[0],name:x[1],make:READ[x[0]]};})});
+
 var SKILLS=[];SUBJECTS.forEach(function(s){SKILLS=SKILLS.concat(s.skills);});
 /* Every level has a lowest difficulty too, so a high level never asks 12 + 1 or 7 - 5. */
 function tough(id,q,l){var m=q.say.match(/\d+/g)||[],a=+m[0],b=+m[1],least=[0,1,2,3,4,6,11,25,60,110][l],below=l?SIZES[l-1]:0,c=q.choices,top;
@@ -557,24 +758,24 @@ var streaks=load('streaks',{}),prefs=load('prefs',{});
 function whole(v,lo,hi){return typeof v==='number'&&v%1===0&&v>=lo&&v<=hi;}
 function plain(o){return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}
 function keep(o,ok){var r={};o=plain(o);Object.keys(o).forEach(function(x){if(ok(o[x],x))r[x]=o[x];});return r;}
-function safe(h){return typeof h==='string'&&!/<(?!\/?(svg|g|path|rect|circle|ellipse|line|polygon|text|span|div|b|br)\b)|\son\w+\s*=|href|javascript:/i.test(h);}
+function safe(h){return typeof h==='string'&&!/<(?!\/?(svg|g|path|rect|circle|ellipse|line|polygon|text|tspan|span|div|b|br)\b)|\son\w+\s*=|href|javascript:/i.test(h);}
 function clean(d){var skill=function(x){return SKILLS.some(function(k){return k.id===x;});},count=function(t){return t&&whole(t.n,0,1e7)&&whole(t.ok,0,t.n);},p=plain(d.prefs),q={};
  if(whole(p.jersey,0,99))q.jersey=p.jersey;if(whole(p.who,0,TEAM.length-1))q.who=p.who;q.quiet=p.quiet===true;q.slow=p.slow===true;
  return {stars:whole(d.stars,0,1e7)?d.stars:0,cups:whole(d.cups,0,1e6)?d.cups:0,prefs:q,
   levels:keep(d.levels,function(v,x){return skill(x)&&whole(v,0,TOP);}),streaks:keep(d.streaks,function(v,x){return skill(x)&&whole(v,-3,3);}),
   totals:keep(d.totals,function(v,x){return skill(x)&&count(v);}),days:keep(d.days,function(v,x){return /^\d{4}-\d\d-\d\d$/.test(x)&&count(v);}),
-  tricky:(Array.isArray(d.tricky)?d.tricky:[]).filter(function(t){var q=t&&t.q;return q&&whole(t.left,1,2)&&typeof q.say==='string'&&Array.isArray(q.choices)&&q.choices.length===3&&q.choices.indexOf(q.answer)>=0&&[q.say,q.text,q.pics,q.tip,q.show,q.fact,q.done].concat(q.ways||[],q.choices.map(String),Object.keys(plain(q.labels)).map(function(x){return q.labels[x];})).every(function(h){return h===undefined||safe(h);});}).slice(-30)};}
+  tricky:(Array.isArray(d.tricky)?d.tricky:[]).filter(function(t){var q=t&&t.q;return q&&whole(t.left,1,2)&&typeof q.say==='string'&&Array.isArray(q.choices)&&q.choices.length===3&&q.choices.indexOf(q.answer)>=0&&[q.say,q.text,q.pics,q.tip,q.show,q.fact,q.done,q.aid,q.mute,q.tag].concat(q.ways||[],q.hear||[],q.choices.map(String),Object.keys(plain(q.labels)).map(function(x){return q.labels[x];})).every(function(h){return h===undefined||safe(h);});}).slice(-30)};}
 function adopt(d){d=clean(d);stars=d.stars;cups=d.cups;prefs=d.prefs;levels=d.levels;streaks=d.streaks;totals=d.totals;days=d.days;tricky=d.tricky;}
 adopt({stars:stars,cups:cups,prefs:prefs,levels:levels,streaks:streaks,totals:totals,days:days,tricky:tricky});
 function everything(){return {stars:stars,cups:cups,prefs:prefs,levels:levels,streaks:streaks,totals:totals,days:days,tricky:tricky};}
-function level(k){return Math.min(TOP,levels[k.id]>0?levels[k.id]:0);}
+function level(k){return Math.min(TOP,levels[k.id]>=0?levels[k.id]:START[k.id]||0);}
 /* Finding his level: until his first miss in a skill, every right answer moves it up. After that, 2 first-try answers in a row. 2 misses in a row: level down. */
 function score(k,ok){var s=streaks[k.id]||0,l=level(k),up=false;s=ok?Math.max(s,0)+1:Math.min(s,0)-1;
  var t=totals[k.id];if(s>=(t&&t.n===t.ok?1:2)){s=0;if(l<TOP){levels[k.id]=l+1;up=true;}}
  if(s<=-2){s=0;if(l>0)levels[k.id]=l-1;}
  streaks[k.id]=s;store('streaks',streaks);store('levels',levels);return up;}
 /* What makes a question itself: some always sound the same, so their choices or coins count too. */
-function sets(q){return q.shape?'|'+q.shape:/est (pencil|\?)|biggest/.test(q.say)?'|'+q.choices.slice().sort().join():/cents/.test(q.say)?'|'+(q.pics.match(/coin c\d+/g)||[]).join():'';}
+function sets(q){return q.tag?'|'+q.tag:q.shape?'|'+q.shape:/est (pencil|\?)|biggest/.test(q.say)?'|'+q.choices.slice().sort().join():/cents/.test(q.say)?'|'+(q.pics.match(/coin c\d+/g)||[]).join():'';}
 function key(q){return q.say+'|'+q.answer+sets(q);}
 function find(q){for(var i=0;i<tricky.length;i++)if(key(tricky[i].q)===key(q))return i;return -1;}
 /* Pick a question not yet asked in this drive, and if possible not in recent drives either.
@@ -599,9 +800,9 @@ function review(){play(null,REVIEW,0,0,shuffle(tricky.slice()).slice(0,ROUND).ma
 /* Game time: a mix that leans toward skills he has done least or missed most.
    Each kind of question comes once in a drive. The 4th and 8th come from the tricky list,
    but never one he has already seen in this drive. */
-function pick(){var pool=[],sum=0;SKILLS.forEach(function(k){if(kinds.indexOf(k.id)>=0)return;var t=totals[k.id]||{n:0,ok:0},w=1+(t.n<10?1:0)+(t.n?3*(1-t.ok/t.n):0);sum+=w;pool.push([k,w]);});
+function pick(s){var pool=[],sum=0,from=s?s.skills:SKILLS;if(from.every(function(k){return kinds.indexOf(k.id)>=0;}))kinds=[];from.forEach(function(k){if(kinds.indexOf(k.id)>=0)return;var t=totals[k.id]||{n:0,ok:0},w=1+(t.n<10?1:0)+(t.n?3*(1-t.ok/t.n):0);sum+=w;pool.push([k,w]);});
  var r=Math.random()*sum;for(var i=0;i<pool.length-1&&(r-=pool[i][1])>0;i++);kinds.push(pool[i][0].id);return pool[i][0];}
-function due(){var t=shuffle(tricky.filter(function(t){return asked.lastIndexOf(sig(t.q))<began&&kinds.indexOf(t.id)<0;}))[0];if(!t)return null;if(t.id)kinds.push(t.id);asked.push(sig(t.q));return t.q;}
+function due(s){var t=shuffle(tricky.filter(function(t){return (!s||s.skills.some(function(k){return k.id===t.id;}))&&asked.lastIndexOf(sig(t.q))<began&&kinds.indexOf(t.id)<0;}))[0];if(!t)return null;if(t.id)kinds.push(t.id);asked.push(sig(t.q));return t.q;}
 
 /* ---------- sound ---------- */
 /* The voice is recorded: VOICE (in voice.js) maps words to short clips, and a sentence
@@ -609,7 +810,7 @@ function due(){var t=shuffle(tricky.filter(function(t){return asked.lastIndexOf(
    back to the iPad's own voice. */
 function pieces(t){t=t.replace(/(\d+):(\d+)/g,'$1 $2').replace(/\b(\d)(\d\d)\b/g,function(x,h,r){return r==='00'?x:h+'00 '+(+r);});
  var V=window.VOICE,w=t.split(' '),out=[],i=0,j,k;if(!V)return null;
- while(i<w.length){for(j=Math.min(w.length,i+12);j>i;j--){k=w.slice(i,j).join(' ');if(V[k])break;k=k.replace(/[.,?!]$/,'');if(V[k])break;}
+ while(i<w.length){for(j=Math.min(w.length,i+18);j>i;j--){k=w.slice(i,j).join(' ');if(V[k])break;k=k.replace(/[.,?!]$/,'');if(V[k])break;if(j===i+1&&/^[A-Za-z]+$/.test(k)&&V[k+'.']){k+='.';break;}}
   if(j===i)return null;out.push({k:k,stop:/[.?!]$/.test(w[j-1])?0.32:/,$/.test(w[j-1])?0.16:0});i=j;}
  return out;}
 var clips={},playing=[],turnToTalk=0,speaking=null;
@@ -670,9 +871,8 @@ function home(){clear();
  el('div','','<span class="stat">'+icon('ball')+stars+'</span><span class="stat">'+icon('cup')+cups+'</span><span class="stat">'+rank()+'</span>').id='stats';
  var snd=btn('stat snd','',function(){prefs.quiet=!prefs.quiet;store('prefs',prefs);hush();look();if(!prefs.quiet){unlock();tune([660,880]);}},document.getElementById('stats'));
  function look(){snd.innerHTML=icon(prefs.quiet?'mute':'talk');snd.setAttribute('aria-label',prefs.quiet?'Sound is off. Turn it on.':'Sound is on. Turn it off.');}look();
- var two=el('div','two'),k=btn('kid',player(shirt()),jersey,two),m=el('div','menu'+(tricky.length?' four':''),undefined,two);k.setAttribute('aria-label','Change player and number');
- btn('go',icon('go')+'<span>Play</span>',function(){play(null,MIX,0,0);},m);
- btn('side',icon('grid')+'Skills',function(){subject(SUBJECTS[0]);say('Pick a skill.');},m);
+ var two=el('div','two'),k=btn('kid',player(shirt()),jersey,two),m=el('div','menu'+(tricky.length?'':''),undefined,two);k.setAttribute('aria-label','Change player and number');
+ SUBJECTS.forEach(function(s){btn('major',draw(64,64,ICONS[s.icon])+s.label,function(){subject(s);say('Pick a skill.');},m);});
  btn('side',icon('cup')+'Trophies',trophies,m);
  btn('side',icon('duo')+'Team play',function(){play(null,DUO,0,0);},m);
  if(tricky.length)btn('side',icon('flex')+'Tricky ones',review,m);
@@ -691,7 +891,8 @@ function trophies(){clear();var next=3-cups%3,top=rankAt(cups)===RANKS.length-1,
  el('div','shelf',RANKS.map(function(r,i){return '<div class="rank'+(i<=rankAt(cups)?' on':'')+'">'+badge(i)+r+'</div>';}).join(''));
  if(!top)el('div','shelf',rep(obj('cup'),3-next)+rep(obj('cup','miss'),next));
  if(cups)el('div','shelf',rep(obj('cup'),Math.min(cups,30))+(cups>30?'<div>'+cups+'</div>':''));say(t);}
-function subject(s){clear(true);header('Skills','Pick a skill.');
+function subject(s){clear(true);header(s.label,'Pick a skill.');
+ btn('go',icon('go')+'<span>Play</span>',function(){play(s,MIX,0,0);});
  s.skills.forEach(function(k){var p='';for(var i=0;i<=TOP;i++)p+='<i'+(i<=level(k)?' class="on"':'')+'></i>';
   btn('tile',draw(64,64,ICONS[k.id])+k.name+'<span class="pips">'+p+'</span>',function(){play(s,k,0,0);});});}
 
@@ -718,8 +919,8 @@ function finish(s,k,first,total,list){var won=!list&&game.scored,all=first===tot
  if(learn.length)el('div','learn','<b>Learn these</b>'+learn.map(function(q){return '<span>'+recap(q)+'</span>';}).join(''));
  var row=el('div');
  /* The way forward comes first and pulses: the next level after a win, fixing misses after a loss. */
- function nextGame(){if(list)play(null,MIX,0,0);else play(s,k,0,0);}
- function fix(){play(null,REVIEW,0,0,learn);}
+ function nextGame(){if(list)play(s,MIX,0,0);else play(s,k,0,0);}
+ function fix(){play(s,REVIEW,0,0,learn);}
  if(!won&&learn.length)btn('side hint',icon('flex')+'Fix my misses',fix,row);
  btn('side'+(won||!learn.length?' hint':''),icon('go')+(won&&ups.length?'Next level':won||list?'Next game':'Try again'),nextGame,row);
  if(won&&learn.length)btn('side',icon('flex')+'Fix my misses',fix,row);
@@ -771,7 +972,10 @@ function squeeze(e,least){if(!e||!e.getBoundingClientRect)return;var ends=[].sli
 function fit(){var g=function(i){return document.getElementById(i);},p=g('pics'),m=g('msg'),w=g('words');if(!m||!m.getBoundingClientRect)return;
  app.className=app.className.replace(/ tight(er)?/g,'');[p,m,w].forEach(function(e){if(e)e.style.zoom='';});
  ['tight','tighter'].forEach(function(c){if([].some.call(document.querySelectorAll('.end'),function(x){return x.getBoundingClientRect().top>window.innerHeight-4;}))app.className+=' '+c;});
- squeeze(p,0.4);squeeze(m,0.55);squeeze(w,0.6);}
+ squeeze(p,0.4);squeeze(m,0.55);squeeze(w,0.6);even();}
+/* Long words: make all the answers smaller together until every one fits its button. */
+function even(){var a=[].slice.call(document.querySelectorAll('.ans')),z;a.forEach(function(x){x.style.fontSize='';});if(!a.length||!window.getComputedStyle)return;z=parseFloat(getComputedStyle(a[0]).fontSize);
+ while(z>9&&a.some(function(x){return x.scrollWidth>x.clientWidth;})){z-=1;a.forEach(function(x){x.style.fontSize=z+'px';});}}
 if(window.addEventListener)window.addEventListener('resize',function(){if(document.getElementById('msg'))fit();else if(refit)refit();},false);
 var refit=null;
 function play(s,k,done,first,list){var total=list?list.length:ROUND;
@@ -779,19 +983,19 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
  clear(true);if(done===0){asked=asked.slice(-150);began=asked.length;kinds=[];fixes=[];drive=[];saved=[];game={at:0,def:false,scored:false,bad:0,right:[],ups:[]};}
  var me=turn,own=k,q,helper=k===DUO&&done%2===1,mix=k===MIX||k===DUO;
  if(list)q=list[done];
- else if((k===MIX&&(done===3||done===7)||k===DUO&&(done===2||done===6))&&(q=due()))own=REVIEW;
- else{if(mix)own=pick();q=fresh(own,helper?Math.min(TOP,level(own)+2):level(own));}
- var locked=false,missed=false,msg,row,counted=0,ask=wording(q),shown=function(h){return h.replace(q.say,ask);},b=header('',ask,done>0),run=field(b,total,done,list,helper);
+ else if((k===MIX&&(done===3||done===7)||k===DUO&&(done===2||done===6))&&(q=due(s)))own=REVIEW;
+ else{if(mix)own=pick(s);q=fresh(own,helper?Math.min(TOP,level(own)+2):level(own));}
+ var locked=false,missed=false,msg,row,counted=0,ask=wording(q),spoken=q.hear?q.hear[q.ways.indexOf(ask)]:ask,shown=function(h){return h.replace(q.say,ask);},b=header('',spoken,done>0),run=field(b,total,done,list,helper);
  var left=el('div','left'),right=el('div','right');
  if(k===DUO)el('div','turn'+(helper?' help':''),face(helper?coach():mine())+'<span>'+(helper?'Grown-up\'s turn<small>Say out loud how you get it.</small>':'Your turn')+'</span>',left);
  /* The question in words, so he can play with the sound off. A story already shows its words. */
  if(!/class="story"/.test(q.pics))el('div','',ask,left).id='words';
- if(q.text)el('div','',q.text,left).id='q';
+ if(q.text||q.mute&&prefs.quiet)el('div','',q.text||q.mute,left).id='q';
  var pics=el('div','',shown(q.pics),left);pics.id='pics';
  /* Counting: tap a football to number it and hear the count. */
  if(/^How many footballs\?$/.test(q.say)&&pics.querySelectorAll)[].forEach.call(pics.querySelectorAll('.o'),function(o){o.setAttribute('tabindex','0');o.setAttribute('role','button');o.setAttribute('aria-label','Football');o.onkeydown=function(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();o.onclick();}};o.onclick=function(){if(locked||/ on/.test(o.className))return;counted++;o.className+=' on';o.querySelector('b').innerHTML=counted;say(counted+'.');};});
  row=el('div','','',right);var buttons=[];
- q.choices.forEach(function(c){var lab=q.labels?q.labels[c]:c,cls='ans'+(q.wide?' wide':'')+(String(lab).length>3&&String(lab).length<9?' lg':'');
+ q.choices.forEach(function(c){var lab=q.labels?q.labels[c]:c,cls='ans'+(q.wide?' wide':'')+(q.words?(q.wide?' txt':/</.test(lab)?'':String(lab).length>3?' lg':''):String(lab).length>3&&String(lab).length<9?' lg':'');
   var b=btn(cls,lab,function(){
   if(locked||/ out/.test(b.className))return;
   locked=true;hush();
@@ -799,6 +1003,7 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
   /* First miss: a penalty, a hint and one more try. The short lock stops him from tapping every button. */
   if(!ok&&!missed){missed=true;h=help(q);tune([440,392]);if(!helper){fixes.push(q);record(own,q,false);if(own!==REVIEW)score(own,false);}run.penalty();b.className+=' out';row.className='wait';
    pics.className='helping';if(h.pics&&(!q.pics||/class="story"/.test(q.pics)))pics.innerHTML=shown(q.pics)+h.pics;
+   if(q.aid)pics.innerHTML=q.aid;
    msg.innerHTML=icon('flag')+(list?'':game.def?'Offsides! ':'Penalty! ')+'You get one more try.<div class="sub">'+h.say+'</div>';fit();say(h.say);
    setTimeout(function(){if(turn===me){locked=false;row.className='';}},1500);return;}
   var more=done<total-1,had=game.scored,praise=list?(ok?some(PRAISE):''):result(ok,more),home=game.scored&&!had,up=false,hot;
@@ -821,19 +1026,19 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
  },row);buttons.push(b);if(q.labels&&/<svg/.test(lab))b.setAttribute('aria-label',typeof c==='number'?'Pencil, '+c+' blocks long':c);});
  msg=el('div','','',right);el('div','end','',left);el('div','end','',right);msg.id='msg';msg.setAttribute('aria-live','polite');fit();
  /* Say the round name and first question together: a second say() would cut the first one off. */
- say((done===0?k.name+(/\?$/.test(k.name)?' ':'. '):'')+(k===DUO?(helper?'Grown-up\'s turn. ':'Your turn. '):'')+ask);}
+ say((done===0?k.name+(/\?$/.test(k.name)?' ':'. '):'')+(k===DUO?(helper?'Grown-up\'s turn. ':'Your turn. '):'')+spoken);}
 
 /* ---------- grown-ups ---------- */
 function pct(t){return t&&t.n?Math.round(100*t.ok/t.n)+'%':'–';}
 function progress(){clear(true);header('Progress');el('div','note','<b>'+VERSION+'</b>');
  var t=el('table'),h=el('tr','','<th>Skill</th><th>Level</th><th>Done</th><th>First try</th>',t);
- SKILLS.forEach(function(k){var x=totals[k.id],r=el('tr','','<td>'+k.name+'</td>',t),c=el('td','','',r);
+ SUBJECTS.forEach(function(s){el('tr','part','<th colspan="4">'+s.label+'</th>',t);s.skills.forEach(function(k){var x=totals[k.id],r=el('tr','','<td>'+k.name+'</td>',t),c=el('td','','',r);
   function step(d){return function(){levels[k.id]=Math.max(0,Math.min(TOP,level(k)+d));streaks[k.id]=0;store('levels',levels);store('streaks',streaks);n.innerHTML=' '+(level(k)+1)+' ';};}
   btn('step','−',step(-1),c).setAttribute('aria-label','Easier '+k.name);var n=el('span','',' '+(level(k)+1)+' ',c);btn('step','+',step(1),c).setAttribute('aria-label','Harder '+k.name);
-  el('td','',x?x.n:0,r);el('td','',pct(x),r);});
+  el('td','',x?x.n:0,r);el('td','',pct(x),r);});});
  el('h2','','Play together');el('div','note tips','<b>Team play</b> on the home screen lets you take turns on one drive. Yours are harder. Say out loud how you get each answer.<br><b>Ask, do not tell:</b> "How did you get that?" works better than giving the answer.<br><b>After a miss,</b> look at the picture together and let your child explain it back.<br><b>Watch for</b> guessing or tiredness. One or two games is plenty.');
  el('h2','','How it works');
- el('div','note','Levels run from 1 to 10 and move by themselves: each right answer moves a skill up until the first miss, then two right in a row does. A touchdown in Play with 2 misses or fewer also moves skills up. Two misses in a row moves it down. Use − and + to set one.<br>Each game is 10 plays. A right answer gains 10 yards. A first miss is a penalty (5 yards back) with a hint and one more try. A second miss is a sack (10 more back) and shows how to get the answer. Two sacks in a row is a turnover. Reaching the end zone earns the trophy.<br>'+tricky.length+' tricky question'+(tricky.length===1?'':'s')+' waiting. '+stars+' footballs, '+cups+(cups===1?' trophy.':' trophies.'));
+ el('div','note','Levels run from 1 to 10 and move by themselves: each right answer moves a skill up until the first miss, then two right in a row does. The voice never reads out a word he has to read himself, except in Hear and find, where that is the game.<br>A touchdown in Play with 2 misses or fewer also moves skills up. Two misses in a row moves it down. Use − and + to set one.<br>Each game is 10 plays. A right answer gains 10 yards. A first miss is a penalty (5 yards back) with a hint and one more try. A second miss is a sack (10 more back) and shows how to get the answer. Two sacks in a row is a turnover. Reaching the end zone earns the trophy.<br>'+tricky.length+' tricky question'+(tricky.length===1?'':'s')+' waiting. '+stars+' footballs, '+cups+(cups===1?' trophy.':' trophies.'));
  if(tricky.length){el('h2','','Still learning');el('div','learn',tricky.slice(-12).map(function(t){return '<span>'+recap(t.q)+'</span>';}).join(''));}
  el('h2','','Last 7 practice days');
  var list=Object.keys(days).sort().reverse().slice(0,7);
@@ -857,6 +1062,6 @@ function progress(){clear(true);header('Progress');el('div','note','<b>'+VERSION
 document.getElementById('bg').innerHTML=scene();
 home();
 /* The voice is a big file, so it comes after the game is on the screen. sw.js keeps everything for playing offline. */
-(function(){var v=document.createElement('script');voiceState='loading';v.src='voice.js?v=f745bb13';v.onload=function(){voiceDone(!!window.VOICE);};v.onerror=function(){voiceDone(false);};document.body.appendChild(v);})();
+(function(){var v=document.createElement('script');voiceState='loading';v.src='voice.js?v=df3b5d3b';v.onload=function(){voiceDone(!!window.VOICE);};v.onerror=function(){voiceDone(false);};document.body.appendChild(v);})();
 if(window.navigator&&navigator.serviceWorker&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js');
 </script></body></html>
