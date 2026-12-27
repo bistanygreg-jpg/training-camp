@@ -46,16 +46,25 @@ button svg{pointer-events:none;margin:0 auto}
 .pips i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#cfdcf5;margin:0 2px}
 .pips .on{background:#1450c8}
 /* play */
-#field{position:absolute;left:96px;right:96px;top:0;height:74px;border:3px solid #fff;border-radius:14px;background:#2f8f3a;background-image:-webkit-linear-gradient(top,#48a850,#2a7d36);background-image:linear-gradient(#48a850,#2a7d36);overflow:hidden}
+#field{position:absolute;left:96px;right:96px;top:0;height:60px;border:3px solid #fff;border-radius:14px;background:#2f8f3a;background-image:-webkit-linear-gradient(top,#48a850,#2a7d36);background-image:linear-gradient(#48a850,#2a7d36);overflow:hidden}
 #field i{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;opacity:.8}
 #field u{position:absolute;bottom:2px;width:30px;margin-left:-15px;font-size:14px;line-height:16px;text-decoration:none;color:#fff;background:#2a7d36;border-radius:4px}
 .home,#zone{position:absolute;top:0;bottom:0;background:#1450c8}.home{left:0;width:8%;border-right:3px solid #fff;-webkit-box-sizing:border-box;box-sizing:border-box}
-#zone{right:0;width:10%;border-left:3px solid #fff;-webkit-box-sizing:border-box;box-sizing:border-box;font-size:22px;line-height:74px}
+#zone{right:0;width:10%;border-left:3px solid #fff;-webkit-box-sizing:border-box;box-sizing:border-box;font-size:22px;line-height:54px}
 .gain{position:absolute;left:8%;top:0;bottom:0;background:#ffd23e;opacity:.32;-webkit-transition:width .7s;transition:width .7s}
-.mark{position:absolute;top:20px;width:26px;height:26px;margin-left:-13px;background:#fff;border-radius:50%}
-.mark svg{width:20px;height:20px;padding:3px}.gold{background:#ffd23e;box-shadow:0 0 0 2px #fff}
-.pop{-webkit-animation:pop .4s;animation:pop .4s}
-@-webkit-keyframes pop{0%{-webkit-transform:scale(0)}70%{-webkit-transform:scale(1.5)}}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.5)}}
+.dots{position:absolute;left:96px;right:96px;top:65px;z-index:3;font-size:0;line-height:0}
+.dots i{display:inline-block;width:14px;height:14px;margin:0 5px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots .now{background:#fff}.dots .yes{background:#ffd23e}.dots .no{background:#f0483e}
+#ball{-webkit-transform-origin:50% 90%;transform-origin:50% 90%}.back svg{-webkit-animation:dance .15s 4 alternate;animation:dance .15s 4 alternate}
+.dots b{display:inline-block;vertical-align:middle;font-size:15px;line-height:20px;font-weight:inherit;padding:0 9px;margin-right:6px;border-radius:9px;background:#1450c8;color:#fff}.dots .def{background:#c22a22}.dots i{vertical-align:middle}#field.def{border-color:#ff8f86}.def .gain{background:#f0483e}
+.down svg{-webkit-transform:rotate(80deg);transform:rotate(80deg);-webkit-transition:-webkit-transform .3s;transition:transform .3s}
+.flag{position:absolute;right:104px;top:4px;width:46px;z-index:3;-webkit-animation:toss .7s;animation:toss .7s}
+@-webkit-keyframes toss{0%{-webkit-transform:translate(-200px,220px) rotate(-300deg) scale(2)}}@keyframes toss{0%{transform:translate(-200px,220px) rotate(-300deg) scale(2)}}
+.wait .ans{opacity:.45}.wait .out{opacity:.2}
+.need{font-size:22px;margin-top:6px}.won.short svg{width:150px;height:195px}
+.learn{margin:8px 0;font-size:22px;line-height:1.3}.learn b{display:block;font-weight:inherit}.learn span{display:inline-block;background:#fff;color:#0a2a78;border-radius:14px;padding:5px 14px;margin:3px}
+.mark{position:absolute;top:10px;width:26px;height:26px;margin-left:-13px;background:#fff;border-radius:50%}
+.mark svg{width:20px;height:20px;padding:3px}@-webkit-keyframes pop{0%{-webkit-transform:scale(0)}70%{-webkit-transform:scale(1.5)}}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.5)}}
 #ball{position:absolute;top:-6px;width:62px;height:81px;margin-left:-31px;z-index:2;-webkit-transition:left .7s;transition:left .7s}
 #ball svg{width:62px;height:81px}
 .running svg{-webkit-animation:jog .18s infinite alternate;animation:jog .18s infinite alternate}
@@ -152,13 +161,14 @@ td:first-child,th:first-child{text-align:left;padding-left:14px}
 .story{font-size:36px}.helping .story~.o{width:50px;height:50px;margin:3px 6px}.ans{padding:38px 0;font-size:76px}.ans.lg{font-size:60px}.ans svg{height:150px;max-width:150px}
 .ans.wide{padding:30px 0;margin:12px 0}#msg{font-size:42px;margin-top:22px}
 }
+@media (orientation:landscape) and (min-width:800px) and (max-height:730px){.won.party svg{width:140px;height:182px}.party .mate svg{width:104px;height:135px}.party .mate{width:120px}}
 @media (max-width:500px){
 h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 .kid,.kid svg{width:230px}.kid svg{height:299px}
 .go{font-size:34px;padding:10px 0}.go svg{width:64px;height:64px}
 .side{font-size:14px}.side svg{width:56px;height:56px}
 .bar{height:68px}.nav{width:62px;height:60px}.nav svg{width:38px;height:38px}.bar h1{font-size:26px;line-height:60px;margin:0 66px}
-#field{left:70px;right:70px;height:54px}#field u{display:none}#zone{line-height:54px;font-size:13px}.mark{top:18px;width:16px;height:16px;margin-left:-8px}.mark svg{width:12px;height:12px;padding:2px}#ball{top:0;width:42px;height:55px;margin-left:-21px}#ball svg{width:42px;height:55px}.won.party svg{width:160px;height:208px}.party .mate svg{width:100%;height:auto}.party .mate{width:24%}.cheer{width:84px}.mate1{width:70px}.mate2{display:none}
+#field{left:70px;right:70px;height:44px}.dots{left:66px;right:66px;top:51px}.dots i{width:8px;height:8px;margin:0 2px}.dots b{font-size:12px;padding:0 5px;line-height:16px;margin-right:3px}.flag{right:74px;width:34px}.learn{font-size:16px}.learn span{padding:3px 9px}.need{font-size:18px}.won.short svg{width:110px;height:143px}#field u{display:none}#zone{line-height:38px;font-size:13px}.mark{top:11px;width:16px;height:16px;margin-left:-8px}.mark svg{width:12px;height:12px;padding:2px}#ball{top:-6px;width:42px;height:55px;margin-left:-21px}#ball svg{width:42px;height:55px}.won.party svg{width:160px;height:208px}.party .mate svg{width:100%;height:auto}.party .mate{width:24%}.cheer{width:84px}.mate1{width:70px}.mate2{display:none}
 .tile{height:138px;font-size:13px;padding:8px 0;border-radius:18px}.tile svg{width:62px;height:62px;margin-bottom:5px}.pips i{width:8px;height:8px;margin:0 1px}
 #q{font-size:58px;margin:10px 0}#words{font-size:24px;margin-top:8px}.sub{font-size:19px}#msg{font-size:28px;line-height:36px}.o{width:46px;height:46px;margin:2px 3px}.o b{line-height:46px;font-size:24px}.story{font-size:24px}
 .ans{font-size:44px;line-height:60px;padding:20px 0;border-radius:18px}.ans.lg{font-size:32px}.ans svg{height:92px}.ans.wide svg{height:40px}
@@ -167,7 +177,7 @@ h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 /* Busy screens: fit() adds these only when something would run off the bottom */
 .tight #pics .o{width:42px;height:42px;margin:1px 5px}.tight #pics .o b{line-height:42px;font-size:22px}.tight #pics{margin:8px 0}.tight #pics .plus{font-size:28px;line-height:24px}.tight #pics>svg{max-height:300px}.tight .ans{padding-top:14px;padding-bottom:14px}.tight #q{margin:4px 0}.tight #q .o{width:50px;height:50px}.tight #msg{margin-top:6px}
 .tighter #pics .o{width:32px;height:32px;margin:0 4px}.tighter #pics .o b{line-height:32px;font-size:18px}.tighter #pics>svg{max-height:230px}.tighter .ans{padding-top:6px;padding-bottom:6px}.tighter #words,.tighter .story{font-size:26px;margin-top:0;margin-bottom:4px}.tighter #pics{margin:4px 0}
-@media (prefers-reduced-motion:reduce){.hint,.bit,.party svg,.party .star svg,.boom,.running svg,.landed svg,.pop{-webkit-animation:none;animation:none}.bit,.cheer,.spark,.fw{display:none}#ball{-webkit-transition:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.hint,.bit,.party svg,.party .star svg,.boom,.running svg,.landed svg,.pop,.flag{-webkit-animation:none;animation:none}.bit,.cheer,.spark,.fw{display:none}#ball{-webkit-transition:none;transition:none}}
 </style></head><body><div id="bg"></div><div id="app"></div>
 <script>
 /* Old-Safari friendly: plain ES5 only. All pictures are drawn here, so nothing loads
@@ -185,6 +195,7 @@ function numbers(ans){return mixed(ans,[ans-1,ans-2,ans-3].filter(function(n){re
 /* ---------- pictures ---------- */
 function draw(w,h,body,extra){return '<svg viewBox="0 0 '+w+' '+h+'" '+(extra||'')+'>'+body+'</svg>';}
 var ART={
+ flag:'<path d="M10 8L34 14Q46 10 56 18Q50 28 54 40Q42 34 30 42Q20 38 8 44Q16 26 10 8Z" fill="#ffd23e" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="53" r="6" fill="#c98a00"/>',
  ball:'<g transform="rotate(-35 32 32)"><path d="M3 32Q32 2 61 32Q32 62 3 32Z" fill="#8a4a23"/><path d="M3 32Q32 62 61 32Q32 48 3 32Z" fill="#6d3717"/><path d="M13 23.500Q17 32 13 40.500M51 23.500Q47 32 51 40.500" stroke="#fff" stroke-width="3.500" fill="none"/><path d="M22 30H42M26 26V34M32 26V34M38 26V34" stroke="#fff" stroke-width="2.600"/></g>',
  apple:'<path d="M32 18C20 9 6 18 8 36C10 52 22 62 32 56C42 62 54 52 56 36C58 18 44 9 32 18Z" fill="#e2352f"/><path d="M50 20C54 40 44 56 32 56C42 62 54 52 56 36C57 28 54 23 50 20Z" fill="#b92320"/><path d="M32 19Q31 10 36 4" stroke="#6b3a1a" stroke-width="4" fill="none"/><path d="M35 12Q44 2 53 8Q46 17 35 12Z" fill="#3fa04a"/><ellipse cx="19" cy="29" rx="4" ry="7" fill="#fff" opacity=".5"/>',
  cookie:'<circle cx="32" cy="32" r="27" fill="#dda35b"/><path d="M54 16A27 27 0 0 1 16 54A29 29 0 0 0 54 16Z" fill="#bf8140"/><g fill="#5a3015"><circle cx="22" cy="22" r="4.500"/><circle cx="40" cy="18" r="3.500"/><circle cx="43" cy="35" r="5"/><circle cx="27" cy="40" r="4.500"/><circle cx="14" cy="36" r="3"/></g>',
@@ -312,7 +323,10 @@ function shape(l){var names=['circle','square','triangle','rectangle','pentagon'
  /* A square is also a rectangle, so never offer a square when asking for one. */
  var sq=c.indexOf('square');if(ans==='rectangle'&&sq>=0)c[sq]=names.filter(function(n){return c.indexOf(n)<0;})[0];
  c.forEach(function(n){labels[n]=draw(100,100,'<g fill="#1450c8">'+SHAPES[n]+'</g>');});
- return {text:'',say:'Tap the '+ans+'.',pics:'',answer:ans,choices:c,labels:labels};}
+ var n={triangle:3,square:4,rectangle:4,pentagon:5,hexagon:6}[ans],say='Tap the '+ans+'.';
+ /* Ask by sides too, unless two of the choices have the same number of sides. */
+ if(rand(0,1)&&!(n===4&&c.indexOf('square')>=0&&c.indexOf('rectangle')>=0))say=n?'Which shape has '+n+' sides?':'Which shape is round?';
+ return {text:'',say:say,pics:'',answer:ans,choices:c,labels:labels};}
 function clockText(h,m){return h+':'+(m<10?'0':'')+m;}
 function hand(deg,len,w,cls){var a=deg*Math.PI/180;return '<line class="'+cls+'" x1="50" y1="50" x2="'+(50+len*Math.sin(a)).toFixed(1)+'" y2="'+(50-len*Math.cos(a)).toFixed(1)+'" stroke="#1450c8" stroke-width="'+w+'" stroke-linecap="round"/>';}
 function clock(l){var h=rand(1,12),mins=l<1?[0]:l<3?[0,30]:l<5?[0,15,30,45]:[0,5,10,15,20,25,30,35,40,45,50,55],m=mins[rand(0,mins.length-1)],i,a;
@@ -381,13 +395,14 @@ function fact(q){var s=sums(q),a=q.answer;
  if(/time/.test(q.say)){var p=a.split(':');return p[1]==='00'?p[0]+" o'clock.":p[1].charAt(0)==='0'?p[0]+' oh '+p[1].charAt(1)+'.':a+'.';}
  if(/footballs\?$/.test(q.say))return a+(a===1?' football.':' footballs.');
  if(/blocks long/.test(q.say))return a+' blocks long.';
+ if(/^Which shape/.test(q.say))return 'That is the '+a+'.';
  if(/^Tap the/.test(q.say))return q.say.replace('Tap the','That is the');
  return a+'.';}
 
 /* ---------- saved progress ---------- */
 function load(key,d){try{var v=JSON.parse(localStorage.getItem(key));return v===null?d:v;}catch(e){return d;}}
 function store(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch(e){}}
-var TOP=SIZES.length-1,ROUND=10;
+var TOP=SIZES.length-1,ROUND=10,GOAL=60; /* yards to the end zone */
 var levels=load('levels',{}),totals=load('totals',{}),days=load('days',{}),tricky=load('tricky',[]),stars=load('stars',0)||0,cups=load('cups',0)||0;
 var streaks=load('streaks',{}),prefs=load('prefs',{});
 function level(k){return Math.min(TOP,levels[k.id]||0);}
@@ -400,26 +415,29 @@ function score(k,ok){var s=streaks[k.id]||0,l=level(k),up=false;s=ok?Math.max(s,
 function sets(q){return /est (pencil|\?)|biggest/.test(q.say)?'|'+q.choices.slice().sort().join():/cents/.test(q.say)?'|'+(q.pics.match(/coin c\d+/g)||[]).join():'';}
 function key(q){return q.say+'|'+q.answer+sets(q);}
 function find(q){for(var i=0;i<tricky.length;i++)if(key(tricky[i].q)===key(q))return i;return -1;}
-/* Pick a question not yet asked this round. If a skill runs out, reuse the one asked longest ago. */
-var asked=[];
+/* Pick a question not yet asked in this drive, and if possible not in recent drives either.
+   If a level runs out of new ones, borrow from the levels next to it. asked[began] is this drive's first. */
+var asked=[],began=0,kinds=[],fixes=[];
 function sig(q){return q.say+q.pics+sets(q);}
-function fresh(k,l){var best,at=1e9;for(var i=0;i<60&&at>=0;i++){var q=k.make(l),n=asked.lastIndexOf(sig(q));if(n<at){at=n;best=q;}}
+function fresh(k,l){var order=[l],i,j,q,n,best,at=1e9;for(i=1;i<=TOP;i++){if(l+i<=TOP)order.push(l+i);if(l-i>=0)order.push(l-i);}
+ for(j=0;j<order.length&&at>=began;j++)for(i=0;i<150&&at>=0;i++){q=k.make(order[j]);n=asked.lastIndexOf(sig(q));if(n<at){at=n;best=q;}}
  asked.push(sig(best));return best;}
 /* Called once per question, on the first tap. A missed question stays
    in the tricky list until it is answered right twice. */
 function record(k,q,ok){var d=new Date(),day=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
  [[totals,k.id],[days,day]].forEach(function(p){var t=p[0][p[1]]||{n:0,ok:0};t.n++;if(ok)t.ok++;p[0][p[1]]=t;});
  var i=find(q);
- if(!ok){if(i>=0)tricky[i].left=2;else{tricky.push({q:q,left:2});if(tricky.length>30)tricky.shift();}}
+ if(!ok){if(i>=0)tricky[i].left=2;else{tricky.push({q:q,left:2,id:k.id});if(tricky.length>30)tricky.shift();}}
  else if(i>=0){tricky[i].left--;if(tricky[i].left<=0)tricky.splice(i,1);}
  store('totals',totals);store('days',days);store('tricky',tricky);}
 var REVIEW={id:'review',name:'Tricky ones'},MIX={id:'mix',name:'Game time'};
 function review(){play(null,REVIEW,0,0,shuffle(tricky.slice()).slice(0,ROUND).map(function(t){return t.q;}));}
 /* Game time: a mix that leans toward skills he has done least or missed most.
-   The 4th and 8th questions come from the tricky list when there is one. */
-var lastSkill=null;
-function pick(){var pool=[],sum=0;SKILLS.forEach(function(k){if(k===lastSkill)return;var t=totals[k.id]||{n:0,ok:0},w=1+(t.n<10?1:0)+(t.n?3*(1-t.ok/t.n):0);sum+=w;pool.push([k,w]);});
- var r=Math.random()*sum;for(var i=0;i<pool.length-1&&(r-=pool[i][1])>0;i++);return lastSkill=pool[i][0];}
+   Each kind of question comes once in a drive. The 4th and 8th come from the tricky list,
+   but never one he has already seen in this drive. */
+function pick(){var pool=[],sum=0;SKILLS.forEach(function(k){if(kinds.indexOf(k.id)>=0)return;var t=totals[k.id]||{n:0,ok:0},w=1+(t.n<10?1:0)+(t.n?3*(1-t.ok/t.n):0);sum+=w;pool.push([k,w]);});
+ var r=Math.random()*sum;for(var i=0;i<pool.length-1&&(r-=pool[i][1])>0;i++);kinds.push(pool[i][0].id);return pool[i][0];}
+function due(){var t=shuffle(tricky.filter(function(t){return asked.lastIndexOf(sig(t.q))<began&&kinds.indexOf(t.id)<0;}))[0];if(!t)return null;if(t.id)kinds.push(t.id);asked.push(sig(t.q));return t.q;}
 
 /* ---------- sound ---------- */
 /* The voice is recorded: VOICE (at the end of this file) maps words to short clips, and a sentence
@@ -500,27 +518,53 @@ function subject(s){clear(true);header('Skills','Pick a skill.');
  s.skills.forEach(function(k){var p='';for(var i=0;i<=TOP;i++)p+='<i'+(i<=level(k)?' class="on"':'')+'></i>';
   btn('tile',draw(64,64,ICONS[k.id])+k.name+'<span class="pips">'+p+'</span>',function(){play(s,k,0,0);});});}
 
-var PRAISE=['Nice play!','First down!','Great catch!','What a run!','Good throw!'];
-function finish(s,k,first,total,list){var won=total===ROUND,before=rankAt(cups),t;clear();var me=turn;if(won){cups++;store('cups',cups);}
- var up=rankAt(cups)>before;var all=won&&first===total;el('h1',won?'boom':'',all?'Perfect drive!':won?'Touchdown!':'Great work!');
- var w=el('div','won party');[2,0,1].forEach(function(n,i){el('span',i===1?'star':'mate',i===1?player(shirt(),true):player([0,24,8][n],true,(mine()+n)%TEAM.length),w);});
- el('div','shelf drive',rep(obj('ball'),first)+rep(obj('ball','miss'),total-first)+(up?badge(rankAt(cups)).replace('<svg','<svg width="70" height="76" style="margin:4px auto"')+'<h2>'+rank()+'</h2>':''));
- if(!up)el('div','',won?'<span class="stat">'+icon('cup')+cups+'</span>':'');
- var row=el('div');if(!list)btn('side',icon('again')+'Again',function(){play(s,k,0,0);},row);btn('side',icon('home')+'Home',home,row);
- t=(won?'Touchdown! You won a trophy!':'Great work!')+(up?' You moved up! '+rank()+'!':'');if(all)t=t.replace('Touchdown!','Touchdown! A perfect drive!');confetti();if(won){fireworks();setTimeout(function(){if(me===turn)confetti();},1800);}tune([523,659,784,1047,784,1047]);say(t);}
-/* The drive: a real field with yard lines. His player runs it, and every play leaves a mark:
-   a gold football for a first try, a white one after some help. */
-var drive=[];
-function field(parent,total,done){var f=el('div','','',parent),i,t=total||1;f.id='field';
- for(i=1;i<t;i++){el('i','','',f).style.left=(8+i/t*82)+'%';if(t===10){var n=el('u','',i*10>50?100-i*10:i*10,f);n.style.left=(8+i*8.2)+'%';}}
+var PRAISE=['Nice play!','First down!','Great catch!','What a run!','Good throw!','Great block!'];
+/* On defense, a right answer stops the other team. */
+var STOPS=['Interception!','Fumble recovery!','Great tackle!','You sacked the quarterback!','Blocked pass!'];
+function some(a){return a[rand(0,a.length-1)];}
+/* A missed question as a short line to learn from. */
+function recap(q){return sums(q)?fact(q):/next/.test(q.say)?q.text.replace('?',q.answer):/biggest/.test(q.say)?q.answer+' is the biggest.':/blocks show/.test(q.say)?'The blocks show '+q.answer+'.':/time/.test(q.say)?'The clock shows '+q.answer+'.':/pencil\.$/.test(q.say)?'Look at where each pencil ends.':fact(q);}
+/* Reaching the end zone wins a trophy. Either way he sees what he missed and can fix it. */
+function finish(s,k,first,total,list){var won=!list&&game.scored,all=first===total,before=rankAt(cups),t;clear();var me=turn,learn=fixes.slice();if(won){cups++;store('cups',cups);}
+ var up=rankAt(cups)>before;el('h1',won?'boom':'',won?(all?'Perfect drive!':'Touchdown!'):list?(all?'All fixed!':'Great work!'):game.at>=30?'So close!':'Keep working!');
+ if(won){var w=el('div','won party');[2,0,1].forEach(function(n,i){el('span',i===1?'star':'mate',i===1?player(shirt(),true):player([0,24,8][n],true,(mine()+n)%TEAM.length),w);});}
+ else el('div','won short',player(shirt(),!!list));
+ el('div','shelf drive',rep(obj('ball'),first)+rep(obj('ball','miss'),total-first)+(up?badge(rankAt(cups)).replace('<svg','<svg width="70" height="76" style="margin:4px auto"')+'<h2>'+rank()+'</h2>':won||list?'':'<div class="need">'+(GOAL-game.at)+' yards short of a touchdown</div>'));
+ if(won&&!up)el('div','','<span class="stat">'+icon('cup')+cups+'</span>');
+ if(learn.length)el('div','learn','<b>Learn these</b>'+learn.map(function(q){return '<span>'+recap(q)+'</span>';}).join(''));
+ var row=el('div');
+ if(learn.length)btn('side'+(won?'':' hint'),icon('flex')+'Fix my misses',function(){play(null,REVIEW,0,0,learn);},row);
+ if(!list)btn('side',icon('again')+'Again',function(){play(s,k,0,0);},row);btn('side',icon('home')+'Home',home,row);
+ if(won)t=(all?'Touchdown! A perfect drive! You won a trophy!':'Touchdown! You won a trophy!')+(up?' You moved up! '+rank()+'!':'');
+ else if(list)t=all?'All fixed! Great work!':'Great work!';
+ else t=(game.at>=30?'So close!':'Keep working!')+' No touchdown this time. Fix the ones you missed.';
+ if(won||(list&&all))confetti();if(won){fireworks();setTimeout(function(){if(me===turn)confetti();},1800);}
+ tune(won||list?[523,659,784,1047,784,1047]:[392,330]);say(t);}
+/* The drive. He starts 60 yards from the end zone and has 10 plays.
+   Offense: right first try = 10 yards. First miss = penalty, 5 yards back. Second miss = sack, 5 more.
+   Two missed plays in a row = turnover: he plays defense until a right first try wins the ball back.
+   After a touchdown he plays defense for the plays that are left.
+   The dots are his plays: gold = right first try, red = missed. */
+var drive=[],game={at:0,def:false,scored:false,bad:0};
+function field(parent,total,done,list){var f=el('div','','',parent),i,goal=list?total*10:GOAL;f.id='field';
+ function x(n){return 8+Math.min(n,goal)/goal*82;}
+ for(i=10;i<goal;i+=10){el('i','','',f).style.left=x(i)+'%';if(!list)el('u','',goal-i,f).style.left=x(i)+'%';}
  el('div','home','',f);el('div','','TD',f).id='zone';
- var gain=el('div','gain','',f);gain.style.width=(done/t*82)+'%';
- function mark(j,ok,pop){var m=el('span','mark'+(ok?' gold':'')+(pop?' pop':''),icon('ball'),f);m.style.left=(8+(j+0.5)/t*82)+'%';}
- drive.slice(0,done).forEach(function(ok,j){mark(j,ok);});
- var b=el('div','',player(shirt()),parent);b.id='ball';function put(n){b.style.left='calc('+(n/t*82+8)+'% - '+(n/t*82+8)*1.92+'px + 96px)';}
- if(app.clientWidth<480)put=function(n){b.style.left='calc('+(n/t*82+8)+'% - '+(n/t*82+8)*1.4+'px + 70px)';};
- put(done);
- return function(ok){drive[done]=ok;b.className='running';put(done+1);gain.style.width=((done+1)/t*82)+'%';setTimeout(function(){mark(done,ok,true);b.className='landed';},700);};}
+ var gain=el('div','gain','',f),dots=el('div','dots',list?'':'<b'+(game.def?' class="def">Defense':'>Offense')+'</b>',parent),dot=[];
+ for(i=0;i<total;i++)dot.push(el('i',i<done?(drive[i]?'yes':'no'):i===done?'now':'','',dots));
+ var b=el('div','',player(shirt()),parent),edge=app.clientWidth<480?70:96;b.id='ball';if(game.def)f.className='def';
+ function put(){gain.style.width=(x(game.at)-8)+'%';b.style.left='calc('+x(game.at)+'% - '+(x(game.at)*edge/50)+'px + '+edge+'px)';}
+ put();
+ return {miss:function(sack){if(!list&&!game.scored)game.at=Math.max(0,game.at-5);dot[done].className='no';b.className=sack?'down':'back';put();if(!sack)el('div','flag',icon('flag'),parent);},
+  play:function(ok){drive[done]=ok;dot[done].className=ok?'yes':'no';put();b.className=ok?'running':'';if(ok)setTimeout(function(){b.className='landed';},700);}};}
+/* Work out what a finished play means. Returns the words for it. */
+function result(ok,left){var g=game,was=g.at;
+ if(!ok){g.bad++;if(!g.def&&g.bad>1){g.def=true;g.bad=0;return left?'Turnover! Time for defense.':'Turnover!';}return g.def?'They got some yards.':'Shake it off.';}
+ g.bad=0;if(g.scored)return some(STOPS);
+ g.at=Math.min(GOAL,g.at+10);
+ if(g.at===GOAL){g.scored=g.def=true;return left?'Touchdown! Now play defense.':'Touchdown!';}
+ if(g.def){g.def=false;return rand(0,1)?'Interception! It is our ball!':'Fumble recovery! It is our ball!';}
+ return left&&was<50&&g.at>=50?'One more for a touchdown!':was<30&&g.at>=30?'Halfway there!':some(PRAISE);}
 /* A quick celebration after each play. A run of first tries brings out the whole team. */
 var MOVES=['hop','spin','shake'];
 function cheer(big){var d=el('div','cheer '+MOVES[rand(0,2)],player(shirt(),true),document.body),all=[d];
@@ -530,12 +574,12 @@ function cheer(big){var d=el('div','cheer '+MOVES[rand(0,2)],player(shirt(),true
 function fit(){var m=document.getElementById('msg');['tight','tighter'].forEach(function(c){if(m&&m.getBoundingClientRect&&m.getBoundingClientRect().bottom>window.innerHeight)app.className+=' '+c;});}
 function play(s,k,done,first,list){var total=list?list.length:ROUND;
  if(done===total){finish(s,k,first,total,list);return;}
- clear(true);if(done===0){asked=[];drive=[];}
+ clear(true);if(done===0){asked=asked.slice(-150);began=asked.length;kinds=[];fixes=[];drive=[];game={at:0,def:false,scored:false,bad:0};}
  var me=turn,own=k,q;
  if(list)q=list[done];
- else if(k===MIX&&(done===3||done===7)&&tricky.length){own=REVIEW;q=tricky[rand(0,tricky.length-1)].q;}
+ else if(k===MIX&&(done===3||done===7)&&(q=due()))own=REVIEW;
  else{if(k===MIX)own=pick();q=fresh(own,level(own));}
- var missed=false,locked=false,wrong=0,right,msg,row,counted=0,b=header('',q.say),run=field(b,total,done);
+ var missed=false,locked=false,wrong=0,right,msg,row,counted=0,b=header('',q.say),run=field(b,total,done,list);
  /* The question in words, so he can play with the sound off. A story already shows its words. */
  if(!/class="story"/.test(q.pics))el('div','',q.say).id='words';
  if(q.text)el('div','',q.text).id='q';
@@ -546,18 +590,23 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
  q.choices.forEach(function(c){var lab=q.labels?q.labels[c]:c,cls='ans'+(q.wide?' wide':'')+(String(lab).length>3&&String(lab).length<9?' lg':'');
   var b=btn(cls,lab,function(){
   if(locked||/ out/.test(b.className))return;
-  if(c===q.answer){locked=true;b.className=cls+' good';run(!missed);var up=false,praise=PRAISE[rand(0,PRAISE.length-1)],n=done+1,hot=!missed&&n>2&&n%3===0&&drive[done-1]&&drive[done-2],went=false,early=true,ended=false;
-   tune([660,880]);if(!missed){stars++;first++;store('stars',stars);record(own,q,true);if(own!==REVIEW)up=score(own,true);}
-   if(hot)praise='Three in a row!';else if(total===ROUND&&n===5)praise='Halfway there!';else if(total===ROUND&&n===9)praise='One more for a touchdown!';
-   if(up)praise='Level up!';if(up||hot)tune([523,784,1047]);if(n<total)cheer(up||hot);
-   msg.innerHTML=icon(up?'up':'ball')+praise+'<div class="sub">'+fact(q)+'</div>';
+  if(c===q.answer){locked=true;b.className=cls+' good';var left=done<total-1,had=game.scored,praise=some(PRAISE);if(list){if(!missed)game.at+=10;else praise='Shake it off.';}else praise=result(!missed,left);var home=game.scored&&!had;run.play(!missed);var up=false,hot=!missed&&(done+1)%3===0&&drive[done-1]&&drive[done-2],went=false,early=true,ended=false;
+   /* A miss earns no yards, no football and no celebration. */
+   if(!missed){tune([660,880]);stars++;first++;store('stars',stars);record(own,q,true);if(own!==REVIEW)up=score(own,true);
+    if(hot&&PRAISE.indexOf(praise)>=0)praise='Three in a row!';
+    if(up&&PRAISE.indexOf(praise)+STOPS.indexOf(praise)>-2)praise='Level up!';if(up||hot||home)tune([523,784,1047]);if(left)cheer(up||hot||home);}
+   msg.innerHTML=icon(up?'up':missed?'flag':'ball')+praise+'<div class="sub">'+fact(q)+'</div>';
    var next=function(){if(!went&&turn===me){went=true;play(s,k,done+1,first,list);}};
    /* Wait for the voice to finish, but never longer than 7 seconds. */
    var talking=say(praise+' '+fact(q),function(){ended=true;if(!early)next();});
    setTimeout(function(){early=false;if(ended||!talking)next();},prefs.quiet?2400:1400);setTimeout(next,7000);}
-  else{tune([220,180]);if(!missed){record(own,q,false);if(own!==REVIEW)score(own,false);}missed=true;wrong++;b.className=cls+' out';
-   if(wrong>1){right.className=right.className+' hint';msg.innerHTML=icon('finger')+'Tap the one that is glowing.';fit();say('Tap the one that is glowing.');}
-   else{var h=help(q);pics.className='helping';if(h.pics&&(!q.pics||/class="story"/.test(q.pics)))pics.innerHTML=q.pics+h.pics;msg.innerHTML='Try again.<div class="sub">'+h.say+'</div>';fit();say('Try again. '+h.say+' '+q.say);}}
+  else{tune([220,180]);if(!missed){fixes.push(q);record(own,q,false);if(own!==REVIEW)score(own,false);}missed=true;wrong++;run.miss(wrong>1);b.className=cls+' out';
+   /* The answers lock while he hears the hint, so tapping every button does not work. */
+   var soon=true,quiet=false,t2=wrong,open=function(){if(turn===me&&wrong===t2){locked=false;row.className='';}},h=help(q),told;
+   locked=true;row.className='wait';function hush2(){quiet=true;if(!soon)open();}
+   if(wrong>1){right.className=right.className+' hint';var hit=game.def?'They got away!':'Sack!';msg.innerHTML=icon('finger')+hit+'<div class="sub">Tap the one that is glowing.</div>';fit();told=say(hit+' Tap the one that is glowing.',hush2);}
+   else{pics.className='helping';if(h.pics&&(!q.pics||/class="story"/.test(q.pics)))pics.innerHTML=q.pics+h.pics;var foul=game.def?'Offsides!':'Penalty!';msg.innerHTML=icon('flag')+foul+' '+(list||game.scored?'':'5 yards back.')+'<div class="sub">'+h.say+'</div>';fit();told=say(foul+' Try again. '+h.say+' '+q.say,hush2);}
+   setTimeout(function(){soon=false;if(quiet||!told)open();},2000);setTimeout(open,8000);}
  },row);if(c===q.answer)right=b;});
  msg=el('div');msg.id='msg';fit();
  /* Say the round name and first question together: a second say() would cut the first one off. */
@@ -571,7 +620,8 @@ function progress(){clear(true);header('Progress');
   function step(d){return function(){levels[k.id]=Math.max(0,Math.min(TOP,level(k)+d));streaks[k.id]=0;store('levels',levels);store('streaks',streaks);n.innerHTML=' '+(level(k)+1)+' ';};}
   btn('step','−',step(-1),c).setAttribute('aria-label','Easier '+k.name);var n=el('span','',' '+(level(k)+1)+' ',c);btn('step','+',step(1),c).setAttribute('aria-label','Harder '+k.name);
   el('td','',x?x.n:0,r);el('td','',pct(x),r);});
- el('div','note','Levels run from 1 to 7 and move by themselves. Use − and + to set one.<br>'+tricky.length+' tricky question'+(tricky.length===1?'':'s')+' waiting. '+stars+' footballs, '+cups+(cups===1?' trophy.':' trophies.'));
+ el('div','note','Levels run from 1 to 7 and move by themselves. Use − and + to set one.<br>Each game is 10 plays. Right first try gains 10 yards. A miss is a penalty (5 yards back), a second miss is a sack (5 more), and two missed plays in a row is a turnover. Reaching the end zone earns the trophy.<br>'+tricky.length+' tricky question'+(tricky.length===1?'':'s')+' waiting. '+stars+' footballs, '+cups+(cups===1?' trophy.':' trophies.'));
+ if(tricky.length){el('h2','','Still learning');el('div','learn',tricky.slice(-12).map(function(t){return '<span>'+recap(t.q)+'</span>';}).join(''));}
  el('h2','','Last 7 practice days');
  var list=Object.keys(days).sort().reverse().slice(0,7);
  el('table','',list.length?'<tr><th>Day</th><th>Done</th><th>Right first try</th></tr>'+list.map(function(d){return '<tr><td>'+d.slice(5).replace('-','/')+'</td><td>'+days[d].n+'</td><td>'+pct(days[d])+'</td></tr>';}).join(''):'<tr><td>No practice yet</td></tr>');
