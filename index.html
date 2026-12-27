@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Saints Training Camp</title>
+<title>Touchdown Academy</title>
 <meta name="claude:search" content="A football-themed math and reading practice game for a young child. Big picture buttons and read-aloud questions cover counting, adding, taking away, comparing, place value, story problems, shapes, clocks, measuring and coins, plus letters, sounds, reading words, rhymes, spelling, sentences and short stories. Royal blue and white, with a cartoon player on a stadium field. Also a kids math app, reading app or learning game.">
 <meta name="description" content="A football math and reading game for kids. No ads, accounts or tracking.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Training Camp">
+<meta name="apple-mobile-web-app-title" content="TD Academy">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1450c8">
 <link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
@@ -339,7 +339,7 @@ function scene(){var i,x,s='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" 
 
 /* ---------- questions ---------- */
 /* Shown in the Grown-ups section. Raise the number and date with every update. */
-var VERSION='Version 14 (Dec 27, 2026)';
+var VERSION='Version 15 (Dec 27, 2026)';
 var SIZES=[5,10,15,20,30,50,100,200,500,999];
 function add(l){var m=SIZES[l],a=rand(1,m-1),b=rand(1,m-a);return {text:a+' + '+b,say:'What is '+a+' plus '+b+'?',pics:m<=20?fives(a,'apple')+(a+b<=5?' <span class="plus">+</span> ':'<div class="plus">+</div>')+fives(b,'ball'):'',answer:a+b,choices:numbers(a+b)};}
 function sub(l){var m=SIZES[l],a=rand(2,m),b=rand(1,a-1),p='';if(m<=20)for(var i=1;i<=a;i++)p+=obj('cookie',i>a-b?'x':'')+(i%5===0&&i<a?'<br>':'');return {text:a+' − '+b,say:'What is '+a+' take away '+b+'?',pics:p,answer:a-b,choices:numbers(a-b)};}
@@ -897,7 +897,7 @@ function badge(i){var s='';for(var j=0;j<=i;j++)s+='<circle cx="'+(32+(j%3-(Math
 function shirt(){return prefs.jersey===undefined?1:prefs.jersey;}
 
 function home(){clear();
- el('h1','','Saints Training Camp');
+ el('h1','','Touchdown Academy');
  el('div','','<span class="stat">'+icon('ball')+stars+'</span><span class="stat">'+icon('cup')+cups+'</span><span class="stat">'+rank()+'</span>').id='stats';
  var snd=btn('stat snd','',function(){prefs.quiet=!prefs.quiet;store('prefs',prefs);hush();look();if(!prefs.quiet){unlock();tune([660,880]);}},document.getElementById('stats'));
  function look(){snd.innerHTML=icon(prefs.quiet?'mute':'talk');snd.setAttribute('aria-label',prefs.quiet?'Sound is off. Turn it on.':'Sound is on. Turn it off.');}look();
@@ -1083,13 +1083,13 @@ function progress(){clear(true);header('Progress');el('div','note','<b>'+VERSION
  function toggle(name,on,off){var b=btn('set','',function(){prefs[name]=!prefs[name];store('prefs',prefs);show();if(!prefs.quiet)say('What is 2 plus 3?');},set);function show(){b.innerHTML=prefs[name]?on:off;}show();}
  toggle('quiet','Sound: off','Sound: on');toggle('slow','Voice: slow','Voice: normal');
  el('h2','','Backup');el('div','note','Progress lives only in this browser on this device. Save a backup now and then, or to move to another iPad. The file has scores and levels, no names.');var bk=el('div'),told=el('div','note');
- btn('set','Save a backup',function(){var d=new Date(),name='training-camp-'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.json',body=JSON.stringify({app:'training-camp',data:everything()}),b=new Blob([body],{type:'application/json'}),f=null;
+ btn('set','Save a backup',function(){var d=new Date(),name='touchdown-academy-'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.json',body=JSON.stringify({app:'training-camp',data:everything()}),b=new Blob([body],{type:'application/json'}),f=null;
   try{f=new File([b],name,{type:'application/json'});}catch(e){}
   function link(){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);told.innerHTML='Backup saved as '+name+'.';}
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/iP|Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)navigator.share({files:[f]}).then(function(){told.innerHTML='Backup saved.';},function(e){if(e&&e.name!=='AbortError')link();});else link();},bk);
  var ready=null,file=el('input','','',bk),back=btn('set','Restore a backup',function(){if(!ready){file.click();return;}adopt(ready);var all=everything();Object.keys(all).forEach(function(x){store(x,all[x]);});progress();},bk);
  file.type='file';file.accept='.json,application/json';file.style.display='none';
- file.onchange=function(){var r=new FileReader();r.onload=function(){var d=null;try{d=JSON.parse(r.result);}catch(e){}if(!d||d.app!=='training-camp'||!d.data){told.innerHTML='That file is not a Training Camp backup. Nothing was changed.';return;}
+ file.onchange=function(){var r=new FileReader();r.onload=function(){var d=null;try{d=JSON.parse(r.result);}catch(e){}if(!d||d.app!=='training-camp'||!d.data){told.innerHTML='That file is not a Touchdown Academy backup. Nothing was changed.';return;}
    ready=d.data;var c=clean(ready);told.innerHTML='This backup has '+c.stars+' footballs and '+c.cups+' trophies. It replaces what is here now.';back.innerHTML='Tap again to restore it';};if(file.files[0])r.readAsText(file.files[0]);file.value='';};
  var sure=false,wipe=btn('set','Erase progress',function(){if(!sure){sure=true;wipe.innerHTML='Tap again to erase everything';return;}
   try{['stars','cups','levels','totals','days','tricky','streaks'].forEach(function(x){localStorage.removeItem(x);});}catch(e){}
