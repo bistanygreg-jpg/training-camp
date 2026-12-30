@@ -267,6 +267,11 @@ h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 @media (orientation:portrait) and (min-width:690px) and (min-height:690px){.ans.pix{width:46%;margin:6px 1%}.ans.pix svg{height:302px;width:302px;max-width:302px}.taught .ans.pix{width:30%}.taught .ans.pix svg{height:110px;width:auto}.ans.xl{font-size:44px}.ans{padding-top:30px;padding-bottom:30px}.ans.wide{padding:30px 0}.ans.wide svg{width:96%;height:auto;max-width:none}.ans.txt{padding:20px 0;margin:12px 0;width:100%}.taught .ans{padding-top:14px;padding-bottom:14px}}
 @media (orientation:landscape) and (min-width:800px) and (min-height:690px){.ans.pix svg{height:270px}.taught .ans.pix svg{height:110px}}
 @media (orientation:portrait) and (min-width:805px) and (min-height:690px){.ans.wide:not(.txt){margin:12px -30px;width:109%}}
+.long{font-size:.72em;white-space:nowrap}.lvl{display:block;font-size:.8em;line-height:1.2;opacity:.8}.since{display:block;font-size:13px;line-height:16px;opacity:.85}
+@media (min-width:560px) and (max-width:689px) and (min-height:690px){#pics{margin:8px 0}#pics .o{margin:4px 3px}#q .o{width:130px;height:130px;margin:0}.ans.pix{width:46%;margin:5px 1%;padding:10px 0}.ans.pix svg{height:215px;width:215px;max-width:96%}.taught .ans.pix{width:30%}.taught .ans.pix svg{height:90px;width:auto}}
+.ans.sumx{letter-spacing:-1px}.ans.lg.sumx{font-size:26px}@media (min-width:560px) and (min-height:560px){.ans.lg.sumx{font-size:42px}}
+@media (min-width:560px) and (max-width:689px) and (min-height:690px) and (max-height:1000px){.tile{height:162px;margin-top:5px;margin-bottom:7px;padding-top:6px;padding-bottom:6px}.tile svg{width:62px;height:62px}.tile .yard svg{width:22px;height:22px}}
+@media (min-width:560px) and (max-width:689px) and (min-height:690px) and (max-height:930px){.kid{zoom:.92}.menu .major,.menu.four .major{margin-bottom:6px;padding-top:8px;padding-bottom:6px}.menu .grown,.menu.four .grown{margin-top:8px}}
 </style></head><body><div id="bg"></div><div id="app"></div>
 <script>
 /* Old-Safari friendly: plain ES5 only. All pictures are drawn here, so nothing loads
@@ -410,7 +415,7 @@ function paint(n){var i,x,s='<defs><linearGradient id="sky" x1="0" y1="0" x2="0"
 
 /* ---------- questions ---------- */
 /* Shown in the Grown-ups section. Raise the number and date with every update. */
-var VERSION='Version 21 (Dec 28, 2026)';
+var VERSION='Version 22 (Dec 30, 2026)';
 var SIZES=[5,10,15,20,30,50,100,200,500,999];
 function add(l){var m=SIZES[l],a=rand(1,m-1),b=rand(1,m-a);return {text:a+' + '+b,say:'What is '+a+' plus '+b+'?',pics:m<=20?fives(a,'apple')+(a+b<=5?' <span class="plus">+</span> ':'<br><span class="plus">+</span> ')+fives(b,'ball')+(a+b>5&&b<=5?' <span class="plus even">+</span>':''):'',answer:a+b,choices:numbers(a+b)};}
 function sub(l){var m=SIZES[l],a=rand(2,m),b=rand(1,a-1),p='';if(m<=20)for(var i=1;i<=a;i++)p+=obj('cookie',i>a-b?'x':'')+(i%5===0&&i<a?'<br>':'');return {text:a+' − '+b,say:'What is '+a+' take away '+b+'?',pics:p,answer:a-b,choices:numbers(a-b)};}
@@ -526,6 +531,89 @@ var MORE={
   var w=['It costs '+p+' cents. You pay '+d+'. How much change do you get?','It costs '+p+' cents. You give '+d+'. What is your change?','Something costs '+p+' cents. You pay '+d+'. How much do you get back?'];
   q={text:'',say:w[0],pics:money(p,b),answer:n,choices:e===1?mixed(n,[n-5,n-10].filter(function(v){return v>0;}),[n+5,n+10]):numbers(n),ways:w,tip:(b>1?'2 dollars is 200 cents.':'1 dollar is 100 cents.')+' Count up from '+p+'.',done:up>p&&up<b*100?line([p,up,b*100],['+'+(up-p),'+'+(b*100-up)]):line([p,b*100],['+'+n]),show:b*100+' − '+p+' = '+n+'¢',fact:n+' cents.'};return cents(q);}
 };
+/* ---------- levels 11 to 13 ----------
+   A new kind of thinking in every math skill, for a child who has finished level 10. Same shape as MORE; tag tells questions apart. */
+function long(t){return '<span class="long">'+t+'</span>';}
+function crates(n,each,loose,nums){var o='',i,cols=Math.min(n,6),rows=Math.ceil(n/6),w=Math.max(cols*62,loose*44)+6;
+ for(i=0;i<n;i++)o+='<g transform="translate('+((i%6)*62+4)+' '+(Math.floor(i/6)*56+4)+')"><rect class="crate" width="54" height="46" rx="5" fill="#c98f4e" stroke="#fff" stroke-width="2"/><path d="M2 12H52M2 35H52" stroke="#8a5a2b" stroke-width="2"/><text x="27" y="31" font-size="21" text-anchor="middle" fill="#fff" stroke="#5a3512" stroke-width=".6">'+(nums?each*(i+1):each)+'</text></g>';
+ for(i=0;i<loose;i++)o+='<ellipse class="b" cx="'+(i*44+24)+'" cy="'+(rows*56+22)+'" rx="18" ry="12" fill="#a4552a" stroke="#fff" stroke-width="2"/>';
+ var h=rows*56+(loose?44:4);return draw(w,h,o,'width="'+Math.round(w*1.3)+'" height="'+Math.round(h*1.3)+'"');}
+function rows(r,c,x,nums){var o='',i,n=r*c+x;for(i=0;i<n;i++)o+='<g transform="translate('+((i%c)*44+22)+' '+(Math.floor(i/c)*36+18)+')"><ellipse class="b" rx="18" ry="12" fill="'+(nums&&i>=r*c?'#ff8f5a':'#a4552a')+'" stroke="#fff" stroke-width="2"/>'+(nums?'<circle r="13" fill="#fff"/><text y="6" font-size="16" text-anchor="middle" fill="#0a2a78">'+(i+1)+'</text>':'<path d="M-8 0H8M-4-3V3M0-3V3M4-3V3" stroke="#fff" stroke-width="2"/>')+'</g>';
+ var h=(r+(x?1:0))*36;return draw(c*44,h,o,'class="grid" width="'+Math.round(c*44*1.3)+'" height="'+Math.round(h*1.3)+'"');}
+/* A rectangle w across and h down. all: a number on every side. grid 1: squares along two edges only, 2: every square. */
+function plot(w,h,all,grid){var u=grid?26:Math.min(300/w,150/h),W=Math.round(w*u),H=Math.round(h*u),o='<rect class="plot" x="44" y="34" width="'+W+'" height="'+H+'" fill="#ffd23e" stroke="#fff" stroke-width="4"/>',i,j;
+ if(grid)for(i=0;i<h;i++)for(j=0;j<w;j++)if(grid>1||!i||!j)o+='<rect class="sq" x="'+(44+j*u)+'" y="'+(34+i*u)+'" width="'+u+'" height="'+u+'" fill="none" stroke="#a87405" stroke-width="1.500"/>'+(grid>1&&j===w-1?'<text x="'+(44+j*u+13)+'" y="'+(34+i*u+18)+'" font-size="13" text-anchor="middle" fill="#0a2a78">'+w*(i+1)+'</text>':'');
+ function t(x,y,v){return '<text class="len" x="'+x+'" y="'+y+'" font-size="26" text-anchor="middle" fill="#fff">'+v+'</text>';}
+ o+=t(44+W/2,24,w)+t(20,34+H/2+9,h)+(all?t(44+W/2,H+62,w)+t(W+68,34+H/2+9,h):'');var X=W+92,Y=H+72;return draw(X,Y,o,'width="'+Math.round(X*1.15)+'" height="'+Math.round(Y*1.15)+'"');}
+function tag(at,y,price){return '<g transform="translate('+at+' '+y+')"><path d="M6 40L40 10H190V70H40Z" fill="#ffd23e" stroke="#fff" stroke-width="3"/><circle cx="38" cy="40" r="6" fill="#0a2a78"/><text class="price" x="118" y="52" font-size="36" text-anchor="middle" fill="#0a2a78">'+price+'¢</text></g>';}
+function tags(list,bills){var o='',i,n=list.length,cols=n>2?3:n,r=Math.ceil(n/cols),w=cols*200;list.forEach(function(p,k){o+=tag((k%cols)*200,Math.floor(k/cols)*80,p);});
+ for(i=0;i<bills;i++)o+='<g class="bill" transform="translate('+(w/2-bills*70+i*140+8)+' '+(r*80+8)+')"><rect width="120" height="56" rx="5" fill="#7fc99a" stroke="#fff" stroke-width="3"/><circle cx="60" cy="28" r="19" fill="#d9f2e1"/><text x="60" y="38" font-size="28" text-anchor="middle" fill="#14532d">$1</text></g>';
+ var h=r*80+(bills?72:0);return draw(w,h,o,'width="'+Math.round(w*(n>2?0.9:1.2))+'" height="'+Math.round(h*(n>2?0.9:1.2))+'"');}
+function twoDials(a,b){function d(t,x){return '<g class="face" transform="translate('+x+' 0)">'+dial(Math.floor(t/60)%12||12,t%60).replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g>';}
+ return draw(230,100,d(a,0)+'<path d="M104 50H124M118 42L126 50L118 58" stroke="#ffd23e" stroke-width="4" fill="none"/>'+d(b,130),'width="520" height="226"');}
+function feet(f,x){var o='',i,w=f*130+(x?x*10+6:0)+8;for(i=0;i<f;i++)o+='<rect class="foot" x="'+(i*130+4)+'" y="6" width="122" height="44" rx="4" fill="#ffd23e" stroke="#fff" stroke-width="3"/><text x="'+(i*130+65)+'" y="36" font-size="22" text-anchor="middle" fill="#0a2a78">12</text>';
+ if(x)o+='<rect class="extra" x="'+(f*130+4)+'" y="6" width="'+(x*10)+'" height="44" rx="4" fill="#ff8f5a" stroke="#fff" stroke-width="3"/><text x="'+(f*130+4+x*5)+'" y="36" font-size="20" text-anchor="middle" fill="#0a2a78">'+x+'</text>';return draw(w,56,o,'width="'+Math.min(660,w)+'" height="56"');}
+function timeSaid(t){var M=t%60,H=Math.floor(t/60)%12||12;return M===0?H+" o'clock.":M<10?H+' oh '+M+'.':clockText(H,M)+'.';}
+function near(t){var H=Math.floor(t/60)%12||12,M=t%60,ans=clockText(H,M),c=[ans],w,k=shuffle([clockText(H%12+1,M),clockText((H+10)%12+1,M),clockText(H,(M+10)%60),clockText(H,(M+50)%60)]);while(c.length<3){w=k.pop();if(c.indexOf(w)<0)c.push(w);}return shuffle(c);}
+function hops(a){var s=[a[0]],n=[],i;for(i=1;i<a.length;i++){s.push(s[i-1]+a[i]);n.push((a[i]<0?'−':'+')+Math.abs(a[i]));}return line(s,n);}
+function byNear(v,d){return mixed(v,[v-d,v-1,v-2].filter(function(n,i,z){return n>0&&z.indexOf(n)===i;}),[v+d,v+1,v+2].filter(function(n,i,z){return z.indexOf(n)===i;}));}
+var BEST={
+ count:function(e){var r,c,x,n;
+  if(!e){r=rand(4,7);c=rand(6,9);x=rand(2,c-1);n=r*c+x;return {text:'',say:'How many footballs?',pics:rows(r,c,x),answer:n,choices:byNear(n,c),tip:'Count the full rows. Then add the extra ones.',done:rows(r,c,x,true),show:again(c,r)+' + '+x+' = '+n,fact:n+' footballs.'};}
+  c=e===1?[5,10,2,4][rand(0,3)]:[6,7,8,9][rand(0,3)];r=e===1?rand(5,9):rand(4,9);x=rand(2,e===1?4:7);n=r*c+x;var b='Each box has '+c+' footballs.';
+  return {text:'',say:b+' How many footballs in all?',ways:[b+' How many footballs in all?',b+' How many footballs are there?',b+' Count the footballs.'],pics:crates(r,c,x),answer:n,choices:byNear(n,c),tip:'Count the boxes first. Then add the extra ones.',done:crates(r,c,x,true),show:again(c,r)+' = '+r*c+'<br>'+r*c+' + '+x+' = '+n,fact:n+' footballs.'};},
+ add:function(e){var m=[100,300,999][e],lo=[11,40,110][e],a,b,c;do{a=rand(lo,m);b=rand(lo,m);c=rand(e?25:11,e?m:60);}while(a+b+c>m||a+b+c<m*0.55);var t=a+' plus '+b+' plus '+c,n=a+b+c;
+  return {text:long(a+' + '+b+' + '+c),say:'What is '+t+'?',pics:'',answer:n,choices:mixed(n,[n-10,n-1,n-2],[n+10,n+1,n+2]),tip:'Add two numbers first. Then add the last one.',done:hops([a,b,c]),show:a+' + '+b+' = '+(a+b)+'<br>'+(a+b)+' + '+c+' = '+n,fact:n+'.'};},
+ sub:function(e){var m=[100,300,999][e],lo=[11,25,110][e],a,b,c;do{a=rand(Math.round(m*0.6),m);b=rand(lo,m);c=rand(lo,m);}while(a-b-c<5);var n=a-b-c;
+  return {text:long(a+' − '+b+' − '+c),say:'What is '+a+' take away '+b+' take away '+c+'?',pics:'',answer:n,choices:mixed(n,[n-10,n-1,n-2].filter(function(v){return v>=0;}),[n+10,n+1,n+2]),tip:'Take away one number first. Then take away the last one.',done:hops([a,-b,-c]),show:a+' − '+b+' = '+(a-b)+'<br>'+(a-b)+' − '+c+' = '+n,fact:n+'.'};},
+ big:function(e){var c=[],L,show=[],x,a,b,i;
+  if(!e){x=rand(150,940);while(c.length<3){a=rand(x-40,x+40);if(c.indexOf(a)<0)c.push(a);}i=Math.min.apply(null,c);
+   return {text:'',say:'Which number is the smallest?',ways:['Which number is the smallest?','Tap the smallest number.','Find the smallest number.'],pics:'',answer:i,choices:c,tag:c.slice().sort().join(),tip:'Look at the hundreds first. Then look at the tens.',show:c.slice().sort(function(m,n){return m-n;}).join(' &lt; '),fact:i+'.'};}
+  L={};while(c.length<3){var minus=e===2&&c.length>0&&(c.length===1||rand(0,1));a=minus?rand(70,160):rand(21,70);b=rand(12,48);x=minus?a-b:a+b;if(c.length?c.every(function(o){return o!==x&&Math.abs(o-x)<=12;}):true){c.push(x);L[x]=a+(minus?'−':'+')+b;show.push(a+(minus?' − ':' + ')+b+' = '+x);}}
+  i=Math[e===1?'min':'max'].apply(null,c);var w=e===1?['Which one is the smallest?','Which sum is the smallest?','Tap the smallest sum.']:['Which one is the biggest?','Tap the biggest one.','Find the biggest one.'];
+  return {text:'',say:w[0],ways:w,pics:'',answer:i,choices:shuffle(c),labels:L,tag:show.join(),tip:'Work out each one first.',show:show.join('<br>'),fact:i+'.'};},
+ missing:function(e){var a,b,n,t;
+  if(!e){do{a=rand(11,50);b=rand(11,40);n=rand(6,40);t=a+b+n;}while(t>100);return {text:long(a+' + '+b+' + ? = '+t),say:a+' plus '+b+' plus what makes '+t+'?',ways:[a+' plus '+b+' plus what makes '+t+'?','Find the missing number. '+a+' plus '+b+' plus what makes '+t+'?','Fill in the blank. '+a+' plus '+b+' plus what makes '+t+'?'],pics:'',answer:n,choices:mixed(n,[n-10,n-1,n-2].filter(function(v){return v>0;}),[n+10,n+1,n+2]),tip:'Add the two numbers first. Then hop up to '+t+'.',done:hops([a,b,n]),show:a+' + '+b+' = '+(a+b)+'<br>'+t+' − '+(a+b)+' = '+n,fact:n+'.'};}
+  a=e===1?rand(40,100):rand(200,999);n=e===1?rand(12,a-9):rand(65,a-60);t=a-n;return {text:long(a+' − ? = '+t),say:a+' take away what leaves '+t+'?',ways:[a+' take away what leaves '+t+'?','Find the missing number. '+a+' take away what leaves '+t+'?','Fill in the blank. '+a+' take away what leaves '+t+'?'],pics:'',answer:n,choices:mixed(n,[n-10,n-1,n-2].filter(function(v){return v>0;}),[n+10,n+1,n+2]),tip:'Start at the small number. Hop up to the big one.',done:line([t,a],['+'+n]),show:a+' − '+t+' = '+n,fact:n+'.'};},
+ skip:function(e){var d,a,n,i,ans,o=[],x;
+  if(!e){d=[10,5,100,3,4,6,20][rand(0,6)];ans=d*rand(1,d===100?6:9)+(d===10?rand(0,9):0);n=[ans+3*d,ans+2*d,ans+d];o=['−'+d,'−'+d,'−'+d];}
+  else if(e===1){a=rand(2,e===1?25:9);n=[a,a*2,a*4,a*8];ans=a*16;o=['+'+a,'+'+a*2,'+'+a*4,'+'+a*8];}
+  else{a=rand(1,30);d=rand(1,4);n=[a];for(i=0;i<4;i++){n.push(n[i]+d+i);o.push('+'+(d+i));}ans=n.pop();}
+  x=e===1?a*8:e?d+3:d;return {text:long(n.join(', ')+', ?'),say:n.join(', ')+'. What comes next?',pics:'',answer:ans,choices:e===1?mixed(ans,[ans-a,ans-2*a],[ans+a,ans+2*a]):e?mixed(ans,[ans-1,ans-2],[ans+1,ans+2]):mixed(ans,[ans-1,ans-(d>1?2:3)].filter(function(v){return v>=0;}),[ans+1,ans+2,n[2]+d].slice(0,2)),
+   tip:e===1?'Each number is double the one before.':e?'Each hop is 1 bigger than the last hop.':'Count backward. Each hop is '+d+' less.',done:line(n.concat(ans),o),show:n[n.length-1]+(e?' + ':' − ')+x+' = '+ans,fact:ans+'.'};},
+ tens:function(e){var d,up,v,n,h,t,o,w;
+  if(!e){d=rand(0,1)?100:10;up=rand(0,1);v=d===10?rand(1,8)*100+(up?rand(90,99):rand(1,9)):rand(up?105:205,up?890:990);n=up?v+d:v-d;w=d+(up?' more':' less')+' than ';
+   return {text:long(''+v),say:'What number is '+w+v+'?',ways:['What number is '+w+v+'?','What is '+w+v+'?','Find the number that is '+w+v+'.'],pics:'',answer:n,choices:mixed(n,[n-1,n-10,n-100].filter(function(x){return x>0&&x!==v;}),[n+1,n+10,n+100].filter(function(x){return x!==v&&x<1100;})),tip:d===10?'Ten more is one more ten. Ten less is one less ten.':'Only the hundreds change.',done:hops([v,up?d:-d]),show:v+(up?' + ':' − ')+d+' = '+n,fact:n+'.'};}
+  if(e===1){n=rand(11,98);v=n*10;return {text:long(''+v),say:'How many tens make '+v+'?',ways:['How many tens make '+v+'?','How many tens are in '+v+'?','Count by tens to '+v+'. How many tens?'],pics:'',answer:n,choices:mixed(n,[n-1,n-10].filter(function(x){return x>0;}),[n+1,n+10]),tip:'Ten tens make a hundred.',show:(v>=100?Math.floor(v/100)*100+' = '+Math.floor(v/100)*10+' tens'+(v%100?'<br>'+v%100+' = '+v%100/10+' tens':'')+'<br>':'')+v+' = '+n+' tens',fact:n+' tens.'};}
+  h=rand(2,8);t=rand(11,19);o=rand(2,9);v=h*100+t*10+o;w=h+' hundreds, '+t+' tens and '+o+' ones.';
+  return {text:'',say:w+' What number is it?',ways:[w+' What number is it?',w+' What number is that?',w+' What number do they make?'],pics:blocks(h,t,o),answer:v,choices:mixed(v,[v-100,v-10],[v+100,v+10].filter(function(x){return x<1000;}).concat(v+1)),tip:'Ten tens make a hundred.',show:h*100+' + '+t*10+' + '+o+' = '+v,fact:v+'.'};},
+ story:function(e){var x=THINGS[rand(0,3)],w=x[0],a=rand(3,e?7:6),b=rand(3,9),c,n,y,S;
+  if(e<2){c=rand(e?3:4,e?Math.min(19,a*b-4):19);n=e?a*b-c:a*b+c;y=e?[' You give away '+c+'. How many '+w+' are left?',' You lose '+c+'. How many '+w+' now?',' A friend takes '+c+'. How many '+w+' do you still have?']:[' You get '+c+' more. How many '+w+' in all?',' You find '+c+' more. How many '+w+' now?',' A friend gives you '+c+' more. How many '+w+' do you have now?'];
+   S=['You have '+a+' bags. Each bag has '+b+' '+w+'.'+y[0],'You have '+a+' boxes. Each box has '+b+' '+w+'.'+y[1],'You have '+a+' bags. Each bag has '+b+' '+w+'.'+y[2]].slice(0,3);if(1)S[2]=S[2].replace('Coach has','You have');
+   return {text:obj(x[1]),say:S[0],ways:S,answer:n,choices:numbers(n),tip:'Do it in two steps.',done:balls(a,b,true),show:again(b,a)+' = '+a*b+'<br>'+a*b+(e?' − ':' + ')+c+' = '+n,fact:n+' '+w+'.'};}
+  c=rand(1,a-1);b=rand(2,7);n=a*b+c;S=function(p,q,i){return p+' '+n+' '+w+' in '+a+' '+q+'. Each '+(q==='bags'?'bag':'box')+' gets the same. '+i;};y='How many '+w+' are left over?';
+  return {text:obj(x[1]),say:S('You put','bags',y),ways:[S('You put','bags',y),S('You put','boxes','How many '+w+' do not fit?'),S('Coach puts','bags',y)],answer:c,choices:mixed(c,[c-1,c-2].filter(function(v){return v>=0;}),[c+1,c+2,c+3]),tip:'Make '+a+' equal groups. Then count the extra ones.',done:rows(b,a,c,true),show:again(a,b)+' = '+a*b+'<br>'+n+' − '+a*b+' = '+c,fact:c+' left over.'};},
+ shape:function(e){var w,h,n;do{w=rand(e?4:3,12);h=rand(2,e===2?6:9);}while(w===h||w<h);if(e<2)n=2*(w+h);else n=w*h;
+  if(e===2)return {text:'',say:'How many squares fit inside?',ways:['How many squares fit inside?','How many squares fill the rectangle?','How many squares cover the rectangle?'],pics:plot(w,h,false,1),tag:w+'x'+h,answer:n,choices:byNear(n,w),tip:'Each row has '+w+'. Count by '+w+'.',done:plot(w,h,false,2),show:again(w,h)+' = '+n,fact:n+' squares.'};
+  if(!e){w=rand(11,30);h=rand(5,10);n=2*(w+h);}else{w=rand(21,60);h=rand(11,20);n=2*(w+h);}
+  return {text:'',say:'How far is it around the rectangle?',ways:['How far is it around the rectangle?','Go all the way around the rectangle. How far is it?','You run around the rectangle one time. How far is it?'],pics:plot(w,h,!e),tag:w+'x'+h,answer:n,choices:mixed(n,[n-h,n-2].filter(function(v){return v>0;}),[n+h,n+2]),tip:e?'Sides across from each other match. Add all 4 sides.':'Add the number on every side.',done:plot(w,h,true),show:w+' + '+h+' + '+w+' + '+h+' = '+n,fact:n+' all the way around.'};},
+ clock:function(e){var h=rand(1,12),m=5*rand(0,11),n,t=(h%12)*60+m,u,g,y;
+  if(!e){n=[10,15,20,25,30,35,40,45,50][rand(0,8)];if(m>=n)m=5*rand(0,n/5-1);t=(h%12)*60+m;u=(t-n+720)%720;y=['What time was it '+n+' minutes ago?','What did the clock say '+n+' minutes ago?','Go back '+n+' minutes. What time was it?'];
+   return {text:'',say:y[0],ways:y,pics:dial(h,m),answer:clockText(Math.floor(u/60)||12,u%60),choices:near(u),tip:'Start at the long hand. Count back by fives.',done:dial(Math.floor(u/60)||12,u%60),show:clockText(h,m)+' − '+n+' minutes<br>'+clockText(Math.floor(u/60)||12,u%60),fact:timeSaid(u)};}
+  if(e===1){n=5*rand(3,11);if(m+n<=60)m=5*rand(12-n/5+1>11?11:12-n/5+1,11);t=(h%12)*60+m;u=(t+n)%720;y=['How many minutes from the first clock to the second clock?','How many minutes went by?','The first clock is the start. How many minutes went by?'];
+   return {text:'',say:y[0],ways:y,pics:twoDials(t,u),tag:t+'-'+u,answer:n,choices:mixed(n,[n-5,n-10].filter(function(v){return v>0;}),[n+5,n+10]),tip:'Start at the long hand. Count on by fives.',show:clockText(Math.floor(t/60)||12,m)+' + '+n+' minutes<br>'+clockText(Math.floor(u/60)||12,u%60),done:twoDials(t,u),fact:n+' minutes.'};}
+  g=rand(1,3);n=5*rand(2,11);u=(t+g*60+n)%720;var d=g+(g>1?' hours':' hour')+' and '+n+' minutes';y=['What time will it be in '+d+'?','What will the clock say in '+d+'?','Add '+d+' to the clock. What time is it then?'];
+  return {text:'',say:y[0],ways:y,pics:dial(h,m),answer:clockText(Math.floor(u/60)||12,u%60),choices:near(u),tip:'Add the hours first. Then count on by fives.',done:dial(Math.floor(u/60)||12,u%60),show:clockText(h,m)+' + '+d+'<br>'+clockText(Math.floor(u/60)||12,u%60),fact:timeSaid(u)};},
+ measure:function(e){var a,b,x,n,y;
+  if(!e){a=rand(7,14);b=rand(2,a-3);x=[2,3,4,5,10][rand(0,4)];n=(a-b)*x;y='Each block is '+x+' inches. ';return {text:'',say:y+'How many inches longer is the top pencil?',ways:[y+'How many inches longer is the top pencil?',y+'How many more inches is the top pencil?',y+'Compare the pencils. How many inches longer is the top one?'],pics:rulers(a,b),answer:n,choices:shuffle([n,n+x,n-x>0&&rand(0,1)?n-x:n+1]),tip:'Count the extra blocks. Then count by '+x+'.',done:rulers(a,b,true),show:a+' − '+b+' = '+(a-b)+'<br>'+again(x,a-b)+' = '+n,fact:n+' inches longer.'};}
+  if(e===1){a=rand(2,5);b=rand(2,11);n=a*12+b;x=a+' feet and '+b+' inches';return {text:long(a+' feet '+b+' inches'),say:'How many inches is '+x+'?',ways:['How many inches is '+x+'?','Something is '+x+' long. How many inches is that?','Change '+x+' to just inches.'],pics:'',answer:n,choices:mixed(n,[n-12,n-1,n-2],[n+12,n+1,n+2]),tip:'1 foot is 12 inches.',done:feet(a,b),show:again(12,a)+' + '+b+' = '+n,fact:n+' inches.'};}
+  a=rand(3,9);n=a;x=a*12;return {text:long(x+' inches'),say:'How many feet is '+x+' inches?',ways:['How many feet is '+x+' inches?','Something is '+x+' inches long. How many feet is that?','Change '+x+' inches to feet.'],pics:'',answer:n,choices:numbers(n),tip:'1 foot is 12 inches. Count by 12.',done:feet(a,0),show:again(12,a)+' = '+x+'<br>'+a+' feet',fact:n+' feet.'};},
+ coins:function(e){var a,b,n,y,t,q;
+  if(e===2){a=[15,20,25,30,35,45][rand(0,5)];b=rand(3,6);n=a*b;t='Each one costs '+a+' cents. You buy '+b+'. ';y=['How much in all?','How much money do you need?','How much do you pay?'];
+   q={text:'',say:t+y[0],ways:y.map(function(z){return t+z;}),pics:tags(Array(b+1).join('x').split('').map(function(){return a;}),0),answer:n,choices:mixed(n,[n-5,n-10],[n+5,n+10]),tip:'Count by '+a+'.',done:line(Array(b+2).join('x').split('').map(function(z,i){return a*i;}),Array(b+1).join('x').split('').map(function(){return '+'+a;})),show:again(a,b)+' = '+n+'¢',fact:n+' cents.'};return cents(q);}
+  do{a=rand(16,95);b=rand(16,95);}while(a===b||(e?a+b<104||a+b>190:a+b>180));t='One costs '+a+' cents. The other costs '+b+' cents. ';n=e?200-a-b:a+b;y=e?['How much change do you get?','What is your change?','How much do you get back?']:['How much for both?','How much money do you need?','How much do they cost together?'];if(e)t+='You pay 2 dollars. ';
+  q={text:'',say:t+y[0],ways:y.map(function(z){return t+z;}),pics:tags([a,b],e?2:0),answer:n,choices:mixed(n,[n-10,n-1,n-2].filter(function(v){return v>0;}),[n+10,n+1,n+2]),tip:e?'Add the prices first. Then take that away from 200.':'Add the two prices.',done:e?hops([200,-(a+b)]):hops([a,b]),show:a+' + '+b+' = '+(a+b)+(e?'<br>200 − '+(a+b)+' = '+n:'')+'¢',fact:n+' cents.'};return cents(q);}
+};
 var SUBJECTS=[{label:'Math',icon:'math',skills:[
  {id:'count',name:'Counting',make:count},{id:'add',name:'Adding',make:add},{id:'sub',name:'Taking away',make:sub},{id:'big',name:'Which is bigger?',make:bigger},
  {id:'missing',name:'Missing number',make:missing},{id:'skip',name:'Skip counting',make:skip},{id:'tens',name:'Tens and ones',make:tens},{id:'story',name:'Story problems',make:story},
@@ -534,7 +622,7 @@ var SUBJECTS=[{label:'Math',icon:'math',skills:[
 /* ---------- reading ----------
    10 skills, 10 levels each: every two levels share a word list, and the second one is harder.
    The voice reads the question but never the word he has to read himself. Each question carries its own
-   ways, tip, show and fact, like math levels 8 to 10. tag tells questions apart, hear is the voice when it says more than the screen. */
+   ways, tip, show and fact, like math levels 8 to 13. tag tells questions apart, hear is the voice when it says more than the screen. */
 var PIC={
  cat:'<path d="M14 26L16 6L28 16H36L48 6L50 26Q54 48 32 52Q10 48 14 26Z" fill="#f2a13c"/><circle cx="24" cy="29" r="4" fill="#222"/><circle cx="40" cy="29" r="4" fill="#222"/><path d="M29 37H35L32 41Z" fill="#d9536b"/><path d="M4 34L20 37M4 44L20 41M60 34L44 37M60 44L44 41" stroke="#fff" stroke-width="2"/>',
  dog:'<ellipse cx="32" cy="32" rx="18" ry="21" fill="#b9793f"/><path d="M16 14Q4 18 6 38Q14 42 18 28ZM48 14Q60 18 58 38Q50 42 46 28Z" fill="#7d4a20"/><circle cx="25" cy="27" r="4" fill="#222"/><circle cx="39" cy="27" r="4" fill="#222"/><ellipse cx="32" cy="38" rx="6" ry="4" fill="#222"/><path d="M28 45H36V52Q32 58 28 52Z" fill="#e8627a"/>',
@@ -765,7 +853,7 @@ function tough(id,q,l){var m=q.say.match(/\d+/g)||[],a=+m[0],b=+m[1],least=[0,1,
  if(id==='measure')return l<3||q.answer>=[0,0,0,3,5,6,7][l];
  if(id==='coins')return q.answer>=[0,5,12,18,30,30,55][l];
  return true;}
-SKILLS.forEach(function(k){var plain=k.make;k.make=function(l){var q,i=0,more=l>6&&MORE[k.id];do q=more?more(l-7):plain(l);while(!tough(k.id,q,l)&&++i<500);if(k.id==='story'&&more)q.pics='<div class="story">'+q.say+'</div>';return q;};});
+SKILLS.forEach(function(k){var plain=k.make;k.make=function(l){var q,i=0,more=l>6&&MORE[k.id];if(l>9&&BEST[k.id]){q=BEST[k.id](l-10);if(k.id==='story')q.pics='<div class="story">'+q.say+'</div>';return q;}do q=more?more(l-7):plain(l);while(!tough(k.id,q,l)&&++i<500);if(k.id==='story'&&more)q.pics='<div class="story">'+q.say+'</div>';return q;};});
 
 /* ---------- wording ----------
    q.say is the plain question, used for answers, help and saved misses. What he sees and hears is one of
@@ -858,7 +946,9 @@ function peek(key,id,d){try{var v=JSON.parse(localStorage.getItem(named(key,id))
 function load(key,d){return peek(key,now,d);}
 now=+peek('player',0,0);if(players().indexOf(now)<0)now=players()[0];
 function store(key,v){try{localStorage.setItem(named(key,now),JSON.stringify(v));}catch(e){if(key!=='usage'&&use)note('Could not save progress: '+e.name);}}
-var TOP=SIZES.length-1,ROUND=10,GOAL=60; /* yards to the end zone */
+/* The highest level, counted from 0: 13 levels in math, 10 in reading. */
+var TOP=12;function peak(id){return READ[id]?9:TOP;}
+var ROUND=10,GOAL=60; /* yards to the end zone */
 var levels=load('levels',{}),totals=load('totals',{}),days=load('days',{}),tricky=load('tricky',[]),stars=load('stars',0)||0,cups=load('cups',0)||0;
 var streaks=load('streaks',{}),prefs=load('prefs',{});
 /* Saved progress is checked every time it is loaded or restored. Anything damaged falls back to the start value. */
@@ -869,7 +959,7 @@ function safe(h){return typeof h==='string'&&!/<(?!\/?(svg|g|path|rect|circle|el
 function clean(d){var skill=function(x){return SKILLS.some(function(k){return k.id===x;});},count=function(t){return t&&whole(t.n,0,1e7)&&whole(t.ok,0,t.n);},p=plain(d.prefs),q={};
  if(whole(p.jersey,0,99))q.jersey=p.jersey;if(whole(p.who,0,TEAM.length-1))q.who=p.who;if(tidy(p.name))q.name=tidy(p.name);if(whole(p.read,0,2))q.read=p.read;if(whole(p.math,0,3))q.math=p.math;['kit','extra','ball','place'].forEach(function(x){if(whole(p[x],1,9))q[x]=p[x];});q.quiet=p.quiet===true;q.slow=p.slow===true;
  return {stars:whole(d.stars,0,1e7)?d.stars:0,cups:whole(d.cups,0,1e6)?d.cups:0,prefs:q,
-  levels:keep(d.levels,function(v,x){return skill(x)&&whole(v,0,TOP);}),streaks:keep(d.streaks,function(v,x){return skill(x)&&whole(v,-3,3);}),
+  levels:keep(d.levels,function(v,x){return skill(x)&&whole(v,0,peak(x));}),streaks:keep(d.streaks,function(v,x){return skill(x)&&whole(v,-3,3);}),
   totals:keep(d.totals,function(v,x){return skill(x)&&count(v);}),days:keep(d.days,function(v,x){return /^\d{4}-\d\d-\d\d$/.test(x)&&count(v);}),
   tricky:(Array.isArray(d.tricky)?d.tricky:[]).filter(function(t){var q=t&&t.q;return q&&whole(t.left,1,2)&&typeof q.say==='string'&&Array.isArray(q.choices)&&q.choices.length===3&&q.choices.indexOf(q.answer)>=0&&[q.say,q.text,q.pics,q.tip,q.show,q.fact,q.done,q.aid,q.mute,q.tag].concat(q.ways||[],q.hear||[],q.choices.map(String),Object.keys(plain(q.labels)).map(function(x){return q.labels[x];}),Object.keys(plain(q.miss)).map(function(x){return q.miss[x];})).every(function(h){return h===undefined||safe(h);});}).slice(-30)};}
 function adopt(d){d=clean(d);stars=d.stars;cups=d.cups;prefs=d.prefs;levels=d.levels;streaks=d.streaks;totals=d.totals;days=d.days;tricky=d.tricky;}
@@ -887,11 +977,11 @@ function forget(id){SAVED.concat('usage').forEach(function(x){try{localStorage.r
 function restoreAll(list){saveUse();players().forEach(forget);list.forEach(function(d,i){now=i;SAVED.forEach(function(x){store(x,d[x]);});});use=cleanUse({});become(0);}
 function removePlayer(){var id=now,left=players().filter(function(x){return x!==id;});if(!left.length)return;become(left[0]);forget(id);}
 function everything(){return {stars:stars,cups:cups,prefs:prefs,levels:levels,streaks:streaks,totals:totals,days:days,tricky:tricky};}
-function level(k){return Math.min(TOP,levels[k.id]>=0?levels[k.id]:(READ[k.id]?START[begin()]:MATHS[mathStart()])[k.id]||0);}
+function level(k){return Math.min(peak(k.id),levels[k.id]>=0?levels[k.id]:first(k));}
 /* Finding his level: until his first miss in a skill, every right answer moves it up. After that, 2 first-try answers in a row. 2 misses in a row: level down. */
 /* A skill can climb at most JUMPS levels in one game, so a lucky run cannot carry him past what he knows. game.from = levels when the game began. */
 var JUMPS=3;
-function climb(k){var l=level(k);if(game.from[k.id]===undefined)game.from[k.id]=l;if(l>=TOP||(game.jumps[k.id]||0)>=JUMPS)return false;game.jumps[k.id]=(game.jumps[k.id]||0)+1;levels[k.id]=l+1;return true;}
+function climb(k){var l=level(k);if(game.from[k.id]===undefined)game.from[k.id]=l;if(l>=peak(k.id)||(game.jumps[k.id]||0)>=JUMPS)return false;game.jumps[k.id]=(game.jumps[k.id]||0)+1;levels[k.id]=l+1;return true;}
 function score(k,ok){var s=streaks[k.id]||0,l=level(k),up=false;if(game.from[k.id]===undefined)game.from[k.id]=l;s=ok?Math.max(s,0)+1:Math.min(s,0)-1;
  var t=totals[k.id];if(s>=(t&&t.n===t.ok?1:2)){s=0;up=climb(k);}
  if(s<=-2){s=0;if(l>0)levels[k.id]=l-1;}
@@ -904,7 +994,7 @@ function find(q){for(var i=0;i<tricky.length;i++)if(key(tricky[i].q)===key(q))re
    If a level runs out of new ones, borrow from the levels next to it. asked[began] is this drive's first. */
 var asked=[],began=0,kinds=[],fixes=[];
 function sig(q){return q.say+q.pics+sets(q);}
-function fresh(k,l){var order=[l],i,j,q,n,best,at=1e9;for(i=1;i<=TOP;i++){if(l+i<=TOP)order.push(l+i);if(l-i>=0)order.push(l-i);}
+function fresh(k,l){var order=[l],i,j,q,n,best,at=1e9;for(i=1;i<=TOP;i++){if(l+i<=peak(k.id))order.push(l+i);if(l-i>=0)order.push(l-i);}
  for(j=0;j<order.length&&at>=began;j++)for(i=0;i<150&&at>=0;i++){q=k.make(order[j]);n=asked.lastIndexOf(sig(q));if(n<at){at=n;best=q;}}
  asked.push(sig(best));return best;}
 /* Called once per question, on the first tap. A missed question stays
@@ -922,7 +1012,7 @@ function review(){play(null,REVIEW,0,0,shuffle(tricky.slice()).slice(0,ROUND).ma
 /* Game time: a mix that leans toward skills he has done least or missed most.
    Each kind of question comes once in a drive. The 4th and 8th come from the tricky list,
    but never one he has already seen in this drive. */
-function pick(s){var pool=[],sum=0,from=(s?s.skills:SKILLS).filter(ready);if(from.every(function(k){return kinds.indexOf(k.id)>=0;}))kinds=[];from.forEach(function(k){if(kinds.indexOf(k.id)>=0)return;var t=totals[k.id]||{n:0,ok:0},w=1+(t.n<10?1:0)+(t.n?3*(1-t.ok/t.n):0);sum+=w;pool.push([k,w]);});
+function pick(s){var pool=[],sum=0,from=(s?s.skills:SKILLS).filter(ready);if(from.every(function(k){return kinds.indexOf(k.id)>=0;}))kinds=[];var mean=from.reduce(function(a,k){return a+level(k)/peak(k.id);},0)/from.length;from.forEach(function(k){if(kinds.indexOf(k.id)>=0)return;var t=totals[k.id]||{n:0,ok:0},w=1+(t.n<10?1:0)+(t.n?3*(1-t.ok/t.n):0)+4*Math.max(0,mean-level(k)/peak(k.id));sum+=w;pool.push([k,w]);});
  var r=Math.random()*sum;for(var i=0;i<pool.length-1&&(r-=pool[i][1])>0;i++);kinds.push(pool[i][0].id);return pool[i][0];}
 function due(s){var t=shuffle(tricky.filter(function(t){return (!s||s.skills.some(function(k){return k.id===t.id;}))&&asked.lastIndexOf(sig(t.q))<began&&kinds.indexOf(t.id)<0;}))[0];if(!t)return null;if(t.id)kinds.push(t.id);asked.push(sig(t.q));return t.q;}
 
@@ -1094,8 +1184,8 @@ function team(){clear(true);here='Team play';header('Team play','Pick a game.');
  SUBJECTS.concat([{label:'Both'}]).forEach(function(s){btn('major',s.icon?draw(64,64,ICONS[s.icon])+s.label:'<span class="both">'+draw(64,64,ICONS.math)+draw(64,64,ICONS.reading)+'</span>'+s.label,function(){play(s.skills?s:null,DUO,0,0);});});}
 function subject(s){want(s.icon);clear(true);here=s.label;header(s.label,'Pick a skill.');
  btn('go',icon('go')+'<span>Play</span>',function(){play(s,MIX,0,0);});
- s.skills.forEach(function(k){var n=s.skills.indexOf(k),w=(level(k)+1)*10;
-  btn('tile tone'+n%6,draw(64,64,ICONS[k.id])+k.name+'<span class="yard"><i style="width:'+w+'%"></i><b style="left:'+w+'%">'+icon('ball')+'</b></span>',function(){play(s,k,0,0);}).setAttribute('aria-label',k.name+', level '+(level(k)+1));});}
+ s.skills.forEach(function(k){var n=s.skills.indexOf(k),w=Math.round(100*(level(k)+1)/(peak(k.id)+1));
+  btn('tile tone'+n%6,draw(64,64,ICONS[k.id])+k.name+'<span class="lvl">Level '+(level(k)+1)+'</span><span class="yard"><i style="width:'+w+'%"></i><b style="left:'+w+'%">'+icon('ball')+'</b></span>',function(){play(s,k,0,0);}).setAttribute('aria-label',k.name+', level '+(level(k)+1));});}
 
 var PRAISE=['Nice play!','First down!','Great catch!','What a run!','Good throw!','Great block!'];
 /* On defense, a right answer stops the other team. */
@@ -1183,7 +1273,7 @@ function squeeze(e,least){if(!e||!e.getBoundingClientRect)return;var ends=[].sli
 /* On an iPad the picture grows, up to BIG times, as far as the screen allows. Room is kept for the message, so it does not jump when he answers.
    Words are left alone: only pictures grow. */
 var BIG=2.2,grown=1;
-function grow(p,first){var small=Math.min(window.innerWidth,window.innerHeight)<690;if(!p)return;if(p.style.marginLeft){p.style.zoom=p.style.marginLeft=p.style.marginRight='';}if(small||!p.children.length||/class="(story|pass)/.test(p.innerHTML))return;
+function grow(p,first){var small=Math.min(window.innerWidth,window.innerHeight)<560;if(!p)return;if(p.style.marginLeft){p.style.zoom=p.style.marginLeft=p.style.marginRight='';}if(small||!p.children.length||/class="(story|pass)/.test(p.innerHTML))return;
  /* Everything is measured before it grows: older Safari reports sizes inside a zoomed element differently. Rows of 5 must stay rows of 5. */
  p.style.marginLeft=p.style.marginRight='0px';
  var wide=p.getBoundingClientRect().width,side=Math.max(0,Math.min(60,(window.innerWidth-16-wide)/2)),svg=p.children.length===1&&p.querySelector('svg'),z=first?BIG:grown,keep=first?104:4,ends=[].slice.call(document.querySelectorAll('.end')),l=1e9,r=0,w;
@@ -1210,7 +1300,7 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
  var me=turn,own=k,q,helper=k===DUO&&done%2===1,mix=k===MIX||k===DUO;
  if(list)q=list[done];
  else if((k===MIX&&(done===3||done===7)||k===DUO&&(done===2||done===6))&&(q=due(s)))own=REVIEW;
- else{if(mix)own=pick(s);q=fresh(own,helper?Math.min(TOP,level(own)+2):level(own));}
+ else{if(mix)own=pick(s);q=fresh(own,helper?Math.min(peak(own.id),level(own)+2):level(own));}
  var at=Date.now(),locked=false,missed=false,msg,row,counted=0,ask=wording(q),spoken=q.hear?q.hear[q.ways.indexOf(ask)]:ask,shown=function(h){return h.replace(q.say,ask);},b=header('',spoken,done>0),run=field(b,total,done,list,helper);
  var left=el('div','left'),right=el('div','right');
  if(k===DUO)el('div','turn'+(helper?' help':''),face(helper?coach():mine())+'<span>'+(helper?'Grown-up\'s turn<small>Say out loud how you get it.</small>':'Your turn')+'</span>',left);
@@ -1222,7 +1312,7 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
  /* Counting: tap a football to number it and hear the count. */
  if(/^How many footballs\?$/.test(q.say)&&pics.querySelectorAll)[].forEach.call(pics.querySelectorAll('.o'),function(o){o.setAttribute('tabindex','0');o.setAttribute('role','button');o.setAttribute('aria-label','Football');o.onkeydown=function(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();o.onclick();}};o.onclick=function(){if(locked||/ on/.test(o.className))return;counted++;o.className+=' on';o.querySelector('b').innerHTML=counted;say(counted+'.');};});
  row=el('div','','',right);var buttons=[];
- q.choices.forEach(function(c){var lab=q.labels?q.labels[c]:c,cls='ans'+(q.wide?' wide':/<svg/.test(lab)?' pix':'')+(q.words?(q.wide?' txt':/</.test(lab)?'':String(lab).length>3?' lg':''):String(lab).length>3&&String(lab).length<9?' lg':'')+(q.words&&!q.wide&&q.choices.some(function(x){return String(x).length>5;})?' xl':'');
+ q.choices.forEach(function(c){var lab=q.labels?q.labels[c]:c,cls='ans'+(q.wide?' wide':/<svg/.test(lab)?' pix':'')+(q.words?(q.wide?' txt':/</.test(lab)?'':String(lab).length>3?' lg':''):String(lab).length>3&&String(lab).length<9?' lg':'')+(!q.words&&/^\d+[+−]\d+$/.test(lab)&&lab.length>5?' sumx':'')+(q.words&&!q.wide&&q.choices.some(function(x){return String(x).length>5;})?' xl':'');
   var b=btn(cls,lab,function(){
   if(locked||/ out/.test(b.className))return;
   locked=true;hush();
@@ -1289,18 +1379,21 @@ function admin(){clear(true);here='Usage and errors';header('Usage');var told,wi
  grid('Most common wrong answers',['Question and what was tapped','Times'],top(use.wrong,20),'Nothing yet.');
  grid('Buttons tapped',['Screen: button','Times'],top(use.taps,40),'Nothing yet.');}
 function pct(t){return t&&t.n?Math.round(100*t.ok/t.n)+'%':'–';}
+/* How far a skill has moved from its starting level, so a high start is not mistaken for progress. */
+function first(k){return (READ[k.id]?START[begin()]:MATHS[mathStart()])[k.id]||0;}
+function since(k){var x=totals[k.id],d=level(k)-first(k);return d>0?'up '+d+' from the start':d<0?'down '+-d+' from the start':x&&x.n?'at the starting level':'not played yet';}
 function progress(){clear(true);here='Grown-ups';header('Progress');el('div','note','<b>'+VERSION+'</b>');
  var all=players(),team=el('div'),out=false;if(all.length>1)all.forEach(function(id){btn('own set'+(id===now?' on':''),called(id),function(){if(id!==now){become(id);progress();}},team);});
  if(all.length<MOST)btn('set','Add a player',function(){if(addPlayer())setup(true,true);else told0.innerHTML='This device could not save another player.';},team);
  var told0=el('div','note',all.length>1?'Showing '+called(now)+'. Levels, settings, name and usage below are for this player.':'Each player has their own name, levels and trophies. Up to '+MOST+' can share this device.');
  var t=el('table'),h=el('tr','','<th>Skill</th><th>Level</th><th>Done</th><th>First try</th>',t);
  SUBJECTS.forEach(function(s){el('tr','part','<th colspan="4">'+s.label+'</th>',t);s.skills.forEach(function(k){var x=totals[k.id],r=el('tr','','<td>'+k.name+'</td>',t),c=el('td','','',r);
-  function step(d){return function(){levels[k.id]=Math.max(0,Math.min(TOP,level(k)+d));streaks[k.id]=0;store('levels',levels);store('streaks',streaks);n.innerHTML=' '+(level(k)+1)+' ';};}
+  function step(d){return function(){levels[k.id]=Math.max(0,Math.min(peak(k.id),level(k)+d));streaks[k.id]=0;store('levels',levels);store('streaks',streaks);n.innerHTML=' '+(level(k)+1)+' ';way.innerHTML=since(k);};}
   btn('step','−',step(-1),c).setAttribute('aria-label','Easier '+k.name);var n=el('span','',' '+(level(k)+1)+' ',c);btn('step','+',step(1),c).setAttribute('aria-label','Harder '+k.name);
-  el('td','',x?x.n:0,r);el('td','',pct(x),r);});});
+   var way=el('small','since',since(k),c);el('td','',x?x.n:0,r);el('td','',pct(x),r);});});
  el('h2','','Play together');el('div','note tips','<b>Team play</b> on the home screen lets you take turns on one drive. Yours are harder. Say out loud how you get each answer.<br><b>Ask, do not tell:</b> "How did you get that?" works better than giving the answer.<br><b>After a miss,</b> look at the picture together and let your child explain it back.<br><b>Watch for</b> guessing or tiredness. One or two games is plenty.');
  el('h2','','How it works');
- el('div','note','Levels run from 1 to 10 and move by themselves: each right answer moves a skill up until the first miss, then two right in a row does. A skill can climb at most 3 levels in one game, and level ups are shown when the game ends. The voice never reads out a word your child has to read alone, except in Hear and find, where that is the game.<br>A touchdown in Play with 2 misses or fewer also moves skills up. Two misses in a row moves it down. Use − and + to set one.<br>Each game is 10 plays. A right answer gains 10 yards. A first miss is a penalty (5 yards back) with a hint and one more try. A second miss is a sack (10 more back) and shows how to get the answer. Two sacks in a row is a turnover. Reaching the end zone earns the trophy.<br>'+tricky.length+' tricky question'+(tricky.length===1?'':'s')+' waiting. '+stars+' footballs, '+cups+(cups===1?' trophy.':' trophies.'));
+ el('div','note','Math levels run from 1 to 13 and reading levels from 1 to 10. They move by themselves: each right answer moves a skill up until the first miss, then two right in a row does. A skill can climb at most 3 levels in one game, and level ups are shown when the game ends. The voice never reads out a word your child has to read alone, except in Hear and find, where that is the game.<br>A touchdown in Play with 2 misses or fewer also moves skills up. Two misses in a row moves it down. Use − and + to set one.<br>Each game is 10 plays. A right answer gains 10 yards. A first miss is a penalty (5 yards back) with a hint and one more try. A second miss is a sack (10 more back) and shows how to get the answer. Two sacks in a row is a turnover. Reaching the end zone earns the trophy.<br>'+tricky.length+' tricky question'+(tricky.length===1?'':'s')+' waiting. '+stars+' footballs, '+cups+(cups===1?' trophy.':' trophies.'));
  if(tricky.length){el('h2','','Still learning');el('div','learn',tricky.slice(-12).map(function(t){return '<span>'+recap(t.q)+'</span>';}).join(''));}
  el('h2','','Last 7 practice days');
  var list=Object.keys(days).sort().reverse().slice(0,7);
@@ -1324,5 +1417,5 @@ function progress(){clear(true);here='Grown-ups';header('Progress');el('div','no
 ground();
 if(players().length>1)choose();else enter();
 /* The voice is a big file, so it comes after the game is on the screen. sw.js keeps everything for playing offline. */
-VOICES={shared:'voice.js?v=a3be6f6c',math:'voice-math.js?v=893e78f7',reading:'voice-reading.js?v=0495473e'};more();
+VOICES={shared:'voice.js?v=8a51cb2b',math:'voice-math.js?v=ff0e6e92',reading:'voice-reading.js?v=cbcd03f8'};more();
 </script></body></html>
