@@ -3,7 +3,7 @@
 <title>Touchdown Academy</title>
 <meta name="claude:search" content="A football-themed math and reading practice game for a young child. Big picture buttons and read-aloud questions cover counting, adding, taking away, comparing, place value, story problems, shapes, clocks, measuring and coins, plus letters, sounds, reading words, rhymes, spelling, sentences and short stories. Royal blue and white, with a cartoon player on a stadium field. Also a kids math app, reading app or learning game.">
 <meta name="description" content="A football math and reading game for kids. No ads, accounts or tracking.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TD Academy">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1450c8">
@@ -272,6 +272,10 @@ h1{font-size:34px}.stat{font-size:18px;padding:3px 12px}
 .ans.sumx{letter-spacing:-1px}.ans.lg.sumx{font-size:26px}@media (min-width:560px) and (min-height:560px){.ans.lg.sumx{font-size:42px}}
 @media (min-width:560px) and (max-width:689px) and (min-height:690px) and (max-height:1000px){.tile{height:162px;margin-top:5px;margin-bottom:7px;padding-top:6px;padding-bottom:6px}.tile svg{width:62px;height:62px}.tile .yard svg{width:22px;height:22px}}
 @media (min-width:560px) and (max-width:689px) and (min-height:690px) and (max-height:930px){.kid{zoom:.92}.menu .major,.menu.four .major{margin-bottom:6px;padding-top:8px;padding-bottom:6px}.menu .grown,.menu.four .grown{margin-top:8px}}
+html,body{touch-action:pan-x pan-y}
+@media (orientation:landscape) and (min-width:800px) and (min-height:400px){#app.beside{max-width:1080px}.beside .left{float:left;width:67%}.beside .right{float:right;width:31%}
+.beside .ans,.beside.tight .ans,.beside.tighter .ans{display:block;width:96%;margin:8px auto 16px;padding:12px 0}.beside.taught .ans,.beside.tighter.taught .ans{display:inline-block;width:30%;margin:4px 1% 10px;padding:6px 0;font-size:32px;line-height:40px}.beside.taught .ans.lg{font-size:24px}
+.beside #pics>svg,.beside.tight #pics>svg,.beside.tighter #pics>svg{max-height:none}.beside.taught .good:before{font-size:18px;line-height:18px;right:3px;top:0}.beside #msg{font-size:26px;line-height:32px;margin-top:4px}.beside .sub{font-size:20px;line-height:26px}.beside .how{font-size:22px;padding:4px 12px}.beside.tighter.taught #words{display:block}}
 </style></head><body><div id="bg"></div><div id="app"></div>
 <script>
 /* Old-Safari friendly: plain ES5 only. All pictures are drawn here, so nothing loads
@@ -415,7 +419,7 @@ function paint(n){var i,x,s='<defs><linearGradient id="sky" x1="0" y1="0" x2="0"
 
 /* ---------- questions ---------- */
 /* Shown in the Grown-ups section. Raise the number and date with every update. */
-var VERSION='Version 22 (Dec 30, 2026)';
+var VERSION='Version 23 (Dec 30, 2026)';
 var SIZES=[5,10,15,20,30,50,100,200,500,999];
 function add(l){var m=SIZES[l],a=rand(1,m-1),b=rand(1,m-a);return {text:a+' + '+b,say:'What is '+a+' plus '+b+'?',pics:m<=20?fives(a,'apple')+(a+b<=5?' <span class="plus">+</span> ':'<br><span class="plus">+</span> ')+fives(b,'ball')+(a+b>5&&b<=5?' <span class="plus even">+</span>':''):'',answer:a+b,choices:numbers(a+b)};}
 function sub(l){var m=SIZES[l],a=rand(2,m),b=rand(1,a-1),p='';if(m<=20)for(var i=1;i<=a;i++)p+=obj('cookie',i>a-b?'x':'')+(i%5===0&&i<a?'<br>':'');return {text:a+' − '+b,say:'What is '+a+' take away '+b+'?',pics:p,answer:a-b,choices:numbers(a-b)};}
@@ -1102,6 +1106,9 @@ function crowd(){if(!audio||prefs.quiet)return;try{var n=audio.sampleRate*2,b=au
  s.buffer=b;f.type='bandpass';f.frequency.value=1100;f.Q.value=.6;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.13,t+.35);g.gain.linearRampToValueAtTime(0.0001,t+1.95);s.connect(f);f.connect(g);g.connect(audio.destination);s.start(t);s.stop(t+2);}catch(e){}}
 function tune(notes){if(!audio||prefs.quiet)return;notes.forEach(function(f,i){var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*0.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.16,t);g.gain.linearRampToValueAtTime(0.001,t+0.16);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+0.17);});}
 /* Safari unlocks sound on the end of a tap, so listen for that too. */
+/* No zooming: a pinch or quick taps while counting must not move the screen. Newer iPads ignore the viewport setting, so stop the gesture too. Scrolling with one finger still works. */
+if(document.addEventListener){['gesturestart','gesturechange'].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault();},{passive:false});});
+ document.addEventListener('touchmove',function(x){if(x.touches&&x.touches.length>1&&x.cancelable!==false)x.preventDefault();},{passive:false});}
 ['touchstart','touchend','click'].forEach(function(e){if(document.addEventListener)document.addEventListener(e,unlock,false);});
 if(document.addEventListener)document.addEventListener('keydown',function(){document.body.className+=/key/.test(document.body.className)?'':' key';},false);
 
@@ -1273,10 +1280,10 @@ function squeeze(e,least){if(!e||!e.getBoundingClientRect)return;var ends=[].sli
 /* On an iPad the picture grows, up to BIG times, as far as the screen allows. Room is kept for the message, so it does not jump when he answers.
    Words are left alone: only pictures grow. */
 var BIG=2.2,grown=1;
-function grow(p,first){var small=Math.min(window.innerWidth,window.innerHeight)<560;if(!p)return;if(p.style.marginLeft){p.style.zoom=p.style.marginLeft=p.style.marginRight='';}if(small||!p.children.length||/class="(story|pass)/.test(p.innerHTML))return;
+function grow(p,first){var beside=p&&/ beside/.test(app.className)&&window.innerWidth>=800&&window.innerWidth>window.innerHeight&&window.innerHeight>=400,small=!beside&&Math.min(window.innerWidth,window.innerHeight)<560;if(!p)return;if(p.style.marginLeft){p.style.zoom=p.style.marginLeft=p.style.marginRight='';}if(small||!p.children.length||/class="(story|pass)/.test(p.innerHTML))return;
  /* Everything is measured before it grows: older Safari reports sizes inside a zoomed element differently. Rows of 5 must stay rows of 5. */
  p.style.marginLeft=p.style.marginRight='0px';
- var wide=p.getBoundingClientRect().width,side=Math.max(0,Math.min(60,(window.innerWidth-16-wide)/2)),svg=p.children.length===1&&p.querySelector('svg'),z=first?BIG:grown,keep=first?104:4,ends=[].slice.call(document.querySelectorAll('.end')),l=1e9,r=0,w;
+ var wide=p.getBoundingClientRect().width,side=beside?0:Math.max(0,Math.min(60,(window.innerWidth-16-wide)/2)),svg=p.children.length===1&&p.querySelector('svg'),z=first?BIG:grown,keep=first&&!beside?104:beside?14:4,ends=[].slice.call(document.querySelectorAll(beside?'.left .end':'.end')),l=1e9,r=0,w;
  if(svg)w=svg.getBoundingClientRect().width;else{[].forEach.call(p.querySelectorAll('.o,.plus'),function(x){var q=x.getBoundingClientRect();l=Math.min(l,q.left-3);r=Math.max(r,q.right+3);});w=r?r-l+2:0;}
  if(w)z=Math.min(z,Math.max(1,(wide+2*side)/w));
  function put(v){p.style.zoom=v;p.style.marginLeft=p.style.marginRight=-side/v+'px';}
@@ -1302,7 +1309,8 @@ function play(s,k,done,first,list){var total=list?list.length:ROUND;
  else if((k===MIX&&(done===3||done===7)||k===DUO&&(done===2||done===6))&&(q=due(s)))own=REVIEW;
  else{if(mix)own=pick(s);q=fresh(own,helper?Math.min(peak(own.id),level(own)+2):level(own));}
  var at=Date.now(),locked=false,missed=false,msg,row,counted=0,ask=wording(q),spoken=q.hear?q.hear[q.ways.indexOf(ask)]:ask,shown=function(h){return h.replace(q.say,ask);},b=header('',spoken,done>0),run=field(b,total,done,list,helper);
- var left=el('div','left'),right=el('div','right');
+ /* Held sideways, a question with a picture puts the picture on the left and the answers on the right (.beside), so the picture can be big. */
+ var left=el('div','left'),right=el('div','right');if(/<svg|class="o/.test(q.pics)&&!/class="(story|pass)/.test(q.pics)&&!/<svg/.test(JSON.stringify(q.labels||'')))app.className+=' beside';
  if(k===DUO)el('div','turn'+(helper?' help':''),face(helper?coach():mine())+'<span>'+(helper?'Grown-up\'s turn<small>Say out loud how you get it.</small>':'Your turn')+'</span>',left);
  /* The question in words, so he can play with the sound off. A story already shows its words. */
  if(!/class="story"/.test(q.pics))el('div','',ask,left).id='words';
